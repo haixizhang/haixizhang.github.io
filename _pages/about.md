@@ -11,6 +11,7 @@ profile:
 selected_papers: false
 social: true
 ---
+
 Hi, I’m **Haixi Zhang**, an **ML / Computer Vision / Robotics Engineer** based in **San Jose, CA**. I hold an **M.Eng. in Electrical & Computer Engineering** from Cornell University and a **B.S. in Electrical & Computer Engineering** from the University of Rochester.
 
 I build production perception systems that combine **multimodal sensor data, 3D geometry, and deep learning**. At Tensor Auto, I am the **sole technical owner of three ML/CV systems**, from network design and training to data pipelines and onboard inference. I designed, trained, and deployed two neural sensor-calibration systems. When the LiDAR–LiDAR network met new vehicles, I traced its residual bias to LiDAR ranging error and built a **label-free onboard C++ Gauss–Newton solver** that jointly estimates the extrinsics and a **LiDAR range-error model**. I also built and evaluated front- and rear-seat occupant perception, combining person detection, posture classification, iToF reasoning, and VLM temporal fusion.
@@ -72,4 +73,4 @@ Outside engineering, I’m fascinated by world history from the Renaissance thro
 
 ---
 
-*Interested in production perception, autonomous systems, or applied computer vision? I’d love to connect.*
+_Interested in production perception, autonomous systems, or applied computer vision? I’d love to connect._

@@ -24,7 +24,6 @@ _styles: |
     font-size: 0.9rem;
     letter-spacing: 0.01em;
   }
-
 ---
 
 <section class="experience-primary">

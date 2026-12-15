@@ -143,10 +143,11 @@ horizontal: false
     </div>
   </div>
 
-  {% assign other_projects = site.projects | where_exp: "project", "project.category != 'industry'" %}
-  {% assign sorted_projects = other_projects | sort: "importance" %}
+{% assign other_projects = site.projects | where_exp: "project", "project.category != 'industry'" %}
+{% assign sorted_projects = other_projects | sort: "importance" %}
 
-  {% for project in sorted_projects %}
+{% for project in sorted_projects %}
+
   <div class="col-md-6 mb-4">
     <div class="card h-100">
       {% if project.img %}

@@ -152,10 +152,10 @@ The deployed model improved both calibration accuracy on an unseen vehicle and f
 
 <div class="project-results" markdown="1" role="region" aria-label="Deployed camera–LiDAR calibration results" tabindex="0">
 
-| Evaluation | Rotation error | Reprojection error |
-|---|---|---|
-| **Unseen vehicle** | **2.95° → 0.14° (−95%)** | **22.4 → 2.4 px (−89%)** |
-| **Fleet evaluation** | **≥85% lower** | **≥85% lower** |
+| Evaluation           | Rotation error           | Reprojection error       |
+| -------------------- | ------------------------ | ------------------------ |
+| **Unseen vehicle**   | **2.95° → 0.14° (−95%)** | **22.4 → 2.4 px (−89%)** |
+| **Fleet evaluation** | **≥85% lower**           | **≥85% lower**           |
 
 </div>
 
@@ -168,11 +168,11 @@ The **1002 production release** was retrained after the new collector expanded t
 
 <div class="project-results" markdown="1" role="region" aria-label="Evaluation results" tabindex="0">
 
-| Version / experiment | Rotation error | Translation error | Status and measurement scope |
-|---|---|---|---|
-| Previous production model | 0.49° | 4.2 cm | Reference on 2,824 validation frames |
-| **1002 release** | **0.41°** | **3.4 cm** | Deployed; same 2,824-frame validation comparison |
-| October candidate | **0.42° → 0.31°** | — | Separate same-vehicle, different-session comparison; selected checkpoint, not yet exported or deployed |
+| Version / experiment      | Rotation error    | Translation error | Status and measurement scope                                                                           |
+| ------------------------- | ----------------- | ----------------- | ------------------------------------------------------------------------------------------------------ |
+| Previous production model | 0.49°             | 4.2 cm            | Reference on 2,824 validation frames                                                                   |
+| **1002 release**          | **0.41°**         | **3.4 cm**        | Deployed; same 2,824-frame validation comparison                                                       |
+| October candidate         | **0.42° → 0.31°** | —                 | Separate same-vehicle, different-session comparison; selected checkpoint, not yet exported or deployed |
 
 </div>
 

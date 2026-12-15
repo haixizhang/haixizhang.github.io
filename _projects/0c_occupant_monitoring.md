@@ -90,15 +90,15 @@ The October 16, 2026 engineering report evaluates **driver and front-passenger s
 
 <div class="project-results" markdown="1" role="region" aria-label="Evaluation results" tabindex="0">
 
-| Capability | Result | Evaluation condition |
-|---|---|---|
-| Occupancy | **98.7% accuracy · 98.5% recall · 99.3% F1** | Frame-level person-detection output against occupied/empty labels |
-| Posture | **96.3% accuracy · 95.8% Macro-F1** | Three classes on ground-truth occupied samples, evaluated independently of occupancy detection |
-| Forward lean | **94.7% recall · 97.3% F1** | Posture classification; errors were toward upright |
-| Seating position | **89.2% accuracy** | Front-edge vs. middle/back; output coverage **94.5%** on upright samples |
-| VLM gender | **98.0% accuracy** | Individual VLM replies |
-| Height | **1.4 cm MAE · 94.3% within ±4 cm** | Fused estimate after the observation window fills |
-| Age | **4.2 years MAE · 78.6% within ±6 years** | Fused estimate after the observation window fills |
+| Capability       | Result                                       | Evaluation condition                                                                           |
+| ---------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Occupancy        | **98.7% accuracy · 98.5% recall · 99.3% F1** | Frame-level person-detection output against occupied/empty labels                              |
+| Posture          | **96.3% accuracy · 95.8% Macro-F1**          | Three classes on ground-truth occupied samples, evaluated independently of occupancy detection |
+| Forward lean     | **94.7% recall · 97.3% F1**                  | Posture classification; errors were toward upright                                             |
+| Seating position | **89.2% accuracy**                           | Front-edge vs. middle/back; output coverage **94.5%** on upright samples                       |
+| VLM gender       | **98.0% accuracy**                           | Individual VLM replies                                                                         |
+| Height           | **1.4 cm MAE · 94.3% within ±4 cm**          | Fused estimate after the observation window fills                                              |
+| Age              | **4.2 years MAE · 78.6% within ±6 years**    | Fused estimate after the observation window fills                                              |
 
 </div>
 

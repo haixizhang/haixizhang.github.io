@@ -146,10 +146,10 @@ The deployed model reduced mean fleet rotation error by **87% (1.45° → 0.19°
 
 <div class="project-results" markdown="1" role="region" aria-label="Evaluation results" tabindex="0">
 
-| Evaluation | Rotation error | Error reduction |
-|---|---|---|
-| **Deployed model · fleet evaluation** | **1.45° → 0.19°** | **87%** |
-| **Larger-misalignment testing** | **5.00° → 0.40°** | **92%** |
+| Evaluation                            | Rotation error    | Error reduction |
+| ------------------------------------- | ----------------- | --------------- |
+| **Deployed model · fleet evaluation** | **1.45° → 0.19°** | **87%**         |
+| **Larger-misalignment testing**       | **5.00° → 0.40°** | **92%**         |
 
 </div>
 
@@ -185,19 +185,19 @@ On vehicles represented in training, the network is highly accurate. On new vehi
   <p class="geometry-derivation__note">Each Gauss–Newton step updates rotation on SO(3) through the exponential map, \(R\leftarrow\exp([\delta\boldsymbol{\theta}]_\times)\,R\), jointly with \(t\), \(s\), and \(b\).</p>
 </div>
 
-- **Joint estimation instead of voting.** Voting over per-frame estimates cannot remove a bias that every frame shares, and a single frame cannot separate range scale from range bias. Stacking all keyframes into one normal equation makes *s* and *b* observable across ranges and viewpoints.
+- **Joint estimation instead of voting.** Voting over per-frame estimates cannot remove a bias that every frame shares, and a single frame cannot separate range scale from range bias. Stacking all keyframes into one normal equation makes _s_ and _b_ observable across ranges and viewpoints.
 - **Observability-aware keyframes.** Onboard keyframes are pooled at a minimum spacing in position and heading, then drawn spread across the drive rather than consecutively; spread keyframes consistently outperformed consecutive ones.
 - **Raster-native association.** Points are matched projectively to main-LiDAR cells in a small window on the same 256 × 1536 spherical raster used by the network, with closed-form PCA surface normals: fixed-shape and free of kd-trees.
-- **Robust by construction.** A Cauchy kernel, coarse-to-fine inlier gates, damping, and Gaussian priors on *s* and *b* stabilize the solve. A validity gate bounds the range bias and the correction, and consecutive solves must agree before the sensor rig is updated.
+- **Robust by construction.** A Cauchy kernel, coarse-to-fine inlier gates, damping, and Gaussian priors on _s_ and _b_ stabilize the solve. A validity gate bounds the range bias and the correction, and consecutive solves must agree before the sensor rig is updated.
 
 <div class="project-results" markdown="1" role="region" aria-label="Geometric solver results" tabindex="0">
 
-| Evaluation | Result |
-|---|---|
-| **Unseen vehicles · rotation error vs. neural network baseline** | **68% lower** |
-| **Joint vs. per-frame estimation + aggregation** | **22% lower error** |
-| **Ablation · without the range model** | joint-solve error **more than doubled** |
-| **On-vehicle road test** | **16 / 16** solves passed health checks |
+| Evaluation                                                       | Result                                  |
+| ---------------------------------------------------------------- | --------------------------------------- |
+| **Unseen vehicles · rotation error vs. neural network baseline** | **68% lower**                           |
+| **Joint vs. per-frame estimation + aggregation**                 | **22% lower error**                     |
+| **Ablation · without the range model**                           | joint-solve error **more than doubled** |
+| **On-vehicle road test**                                         | **16 / 16** solves passed health checks |
 
 </div>
 

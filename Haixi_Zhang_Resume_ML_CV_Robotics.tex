@@ -25,7 +25,7 @@
 \setlength{\tabcolsep}{0pt}
 
 \titleformat{\section}{\normalsize\bfseries\color{cvblue}}{}{0em}{}[\color{cvblue}\titlerule]
-\titlespacing*{\section}{0pt}{8pt}{5pt}
+\titlespacing*{\section}{0pt}{7pt}{4pt}
 
 \newcommand{\resumeItem}[1]{\item {\small #1}}
 \newcommand{\resumeSubheading}[4]{
@@ -35,7 +35,7 @@
     {\small\textit{#3}} & {\small\textit{#4}} \\
   \end{tabular*}
 }
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.13in,label={\color{cvblue}\textbullet},itemsep=3pt,topsep=3pt,parsep=0pt,partopsep=0pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.13in,label={\color{cvblue}\textbullet},itemsep=2pt,topsep=2pt,parsep=0pt,partopsep=0pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}}
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in,label={},itemsep=5pt,topsep=0pt,parsep=0pt,partopsep=0pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
@@ -49,7 +49,7 @@
 
 \begin{center}
   {\LARGE\bfseries Haixi Zhang}\\[3pt]
-  {\small Machine Learning Engineer \,\textbar\, Computer Vision \,\textbar\, Robotics}\\[4pt]
+  {\small Machine Learning Engineer \,\textbar\, Computer Vision \,\textbar\, Calibration \& Optimization}\\[4pt]
   {\footnotesize
   San Jose, CA \,\textbar\,
   (607)\,339-9816 \,\textbar\,
@@ -72,20 +72,13 @@
 \resumeSubHeadingListStart
   \resumeSubheading
     {Machine Learning Engineer, Tensor Auto \textnormal{\small\,\textbar\, Technical Owner: 3 ML/CV Systems}}{San Jose, CA}
-    {3D Vision, Multimodal Learning, Python/C++, PyTorch/DDP, VLMs, ONNX/TensorRT, Airflow/Kubernetes, S3}{Sep. 2025 -- Present}
+    {Multisensor calibration, 3D geometry, Python/C++, PyTorch, ONNX/TensorRT}{Sep. 2025 -- Present}
     \resumeItemListStart
-      % Camera--LiDAR: OOD result uses the August deployed version; fleet result
-      % uses the current deployed version, compared with nominal extrinsics.
-      % LiDAR--LiDAR: 83% uses the stress-test version; 63% uses fleet evaluation
-      % of the current deployed version.
-      % Omit vehicle counts and sensor configuration counts from this source.
-      \resumeItem{Designed and trained a \textbf{6-DoF camera--LiDAR calibration network} with ResNet-18 RGB/GroupNorm LiDAR encoders, \textbf{camera-conditioned FiLM}, and \textbf{cross-modal attention}, using $SO(3)$ and 3D point-consistency losses; reduced rotation error by \textbf{95\% (2.95$^\circ$ $\rightarrow$ 0.14$^\circ$)} and reprojection error by \textbf{89\% (22.4 $\rightarrow$ 2.4 px)} on an \textbf{unseen vehicle}.}
-      \resumeItem{Built a \textbf{LiDAR--LiDAR calibration network from scratch} using shared GroupNorm spherical-image encoders, \textbf{circular azimuth correlation}, and sensor-conditioned rotation/multi-scale translation heads; reduced mean rotation error by \textbf{83\% (4.86$^\circ$ $\rightarrow$ 0.83$^\circ$)} in testing and \textbf{63\% (0.93$^\circ$ $\rightarrow$ 0.35$^\circ$)} in fleet evaluation.}
-      % Shared October collection: 17+ TB is the measured lower bound on raw logs;
-      % approximately 600 GB rounds the combined 558 GB output of both datasets.
-      \resumeItem{Built a \textbf{two-region Airflow/Kubernetes} pipeline that streamed \textbf{17+ TB of raw drive logs from Amazon S3} in a single pass, producing \textbf{$\sim$600 GB of camera--LiDAR and LiDAR--LiDAR calibration data}, with sensor-clock drift tracking, pose-aware view selection, frozen rig labels, and per-log retries; shrank the runtime image \textbf{20 GB $\rightarrow$ 600 MB}.}
+      \resumeItem{Independently built a \textbf{6-DoF camera--LiDAR residual calibration network} with camera-conditioned FiLM, cross-modal attention, and $SO(3)$ and 3D point-consistency losses. On an unseen vehicle, reduced rotation error by \textbf{95\% (2.95$^\circ$ $\rightarrow$ 0.14$^\circ$)} and reprojection error by \textbf{89\% (22.4 $\rightarrow$ 2.4 px)}. Demonstrated robustness to rotational perturbations of up to \textbf{$\pm$10$^\circ$ per axis} in separate stress tests.}
+      \resumeItem{Built a \textbf{LiDAR--LiDAR calibration network from scratch} using shared GroupNorm spherical-image encoders, circular azimuth correlation, and sensor-conditioned heads for rotation and multi-scale translation. Reduced mean rotation error by \textbf{\mbox{92\% (5.00$^\circ$ $\rightarrow$ 0.40$^\circ$)}} in testing and \textbf{\mbox{87\% (1.45$^\circ$ $\rightarrow$ 0.19$^\circ$)}} in fleet evaluation.}
+      \resumeItem{Deployed both models via \textbf{PyTorch, ONNX, TensorRT, and C++} for online calibration. Fused single-frame predictions using quaternion aggregation and MAD outlier rejection, updating rotation while retaining nominal translation. In fleet tests against nominal extrinsics, camera--LiDAR predictions reduced rotation, translation, and reprojection errors by \textbf{at least 85\% each}.}
+      \resumeItem{Built a \textbf{two-region Airflow/Kubernetes pipeline} for offline calibration inference and training data generation. Streamed \textbf{17+ TB of driving logs} from Amazon S3 in a single pass to produce approximately \textbf{600 GB of calibration data}, with sensor-clock drift tracking, pose-aware view selection, frozen rig labels, and per-log retries.}
       \resumeItem{Accelerated camera--LiDAR training from \textbf{$\sim$60 hours to $<$5 hours ($\sim$13$\times$)} through geometry precomputation, TAR-sharded streaming, and \textbf{PyTorch DDP/NCCL}; implemented deterministic sharding, duplicate-free globally aggregated validation, and full-state checkpoint recovery.}
-      \resumeItem{Deployed both calibration models via \textbf{PyTorch $\rightarrow$ ONNX $\rightarrow$ TensorRT $\rightarrow$ C++}, with numerical-parity checks, preprocessing alignment, quaternion-aware aggregation, and MAD outlier rejection; camera--LiDAR fleet evaluation showed \textbf{44\%/57\%} lower rotation/translation errors and \textbf{50\%} lower reprojection error versus nominal extrinsics.}
       \resumeItem{Fine-tuned \textbf{RTMO-s for front- and rear-seat person detection and keypoints} using targeted cabin annotations and COCO data; increased end-to-end recall for held-out forward-leaning rear-seat occupants from \textbf{72.1\% to 98.6\%}, with no increase in empty-seat false positives.}
       \resumeItem{Designed and delivered \textbf{front- and rear-seat occupant monitoring}, integrating person detection, \textbf{ResNet-18 occupancy/posture classification} trained with masked multi-task losses, iToF seating-position reasoning, and \textbf{VLM temporal fusion} with occupant-change resets and confidence-aware vehicle messaging; system benchmarks reached \textbf{99.3\% occupancy F1} and \textbf{95.8\% posture Macro-F1} in real-vehicle testing.}
     \resumeItemListEnd
@@ -101,9 +94,11 @@
 \section{TECHNICAL SKILLS}
 {\small
 \textbf{Languages \& Systems:} C++, Python, CUDA, Bash, Linux, ROS/ROS2, Git, Bazel, CMake \\
-\textbf{ML \& Perception:} PyTorch, CNNs/Transformers, cross-attention, multimodal learning, detector fine-tuning, VLM APIs, temporal fusion, RTMO/MMPose \\
+\textbf{ML \& Perception:} PyTorch, CNNs/Transformers, cross-attention, multimodal learning, detector fine-tuning, VLM APIs, RTMO/MMPose \\
+\textbf{Calibration:} Target-based, targetless and online calibration, sensor noise modeling and error propagation. \\
 \textbf{3D Vision \& Robotics:} Extrinsic calibration, $SE(3)/SO(3)$, camera models, point clouds, OpenCV, Eigen, PCL/Open3D, EKF, SLAM \\
-\textbf{ML Systems \& Data:} DDP/NCCL, ONNX, TensorRT, Docker, Kubernetes, Airflow, Amazon S3, sensor synchronization, numerical-parity testing
+\textbf{ML Systems \& Data:} DDP/NCCL, ONNX, TensorRT, Docker, Kubernetes, Airflow, Amazon S3, sensor synchronization, parity testing \\
+\textbf{Optimization:} Bundle adjustment, nonlinear least squares and factor graphs.
 }
 
 \section{SELECTED ENGINEERING PROJECTS}
@@ -112,7 +107,7 @@
     {Robotic Tool Handler}{University of Rochester}
     {Lead Developer \,\textbar\, C++, ROS, NVIDIA Jetson \,\textbar\, \href{https://github.com/haixizhang/Robotic-Tool-Handler}{\textcolor{cvblue}{GitHub}}}{Jan. 2024 -- Jun. 2024}
     \resumeItemListStart
-      \resumeItem{Led perception and integration for a seven-member robotics team; deployed camera--LiDAR perception on NVIDIA Jetson with \textbf{sub-20 ms inference}, containerized ROS services, and GitLab CI with software-/hardware-in-the-loop validation.}
+      \resumeItem{Led perception and integration for a seven-member robotics team; deployed camera--LiDAR perception on NVIDIA Jetson with \textbf{\mbox{sub-20 ms inference}}, containerized ROS services, and GitLab CI with software-/hardware-in-the-loop validation.}
     \resumeItemListEnd
   \resumeSubheading
     {Robot Mapping, Estimation \& Navigation}{University of Rochester}

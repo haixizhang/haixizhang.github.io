@@ -10,19 +10,19 @@ permalink: /projects/lilinet-calibration/
 
 <div class="project-kicker">PRODUCTION ML · 3D GEOMETRY · NONLINEAR OPTIMIZATION · END-TO-END OWNERSHIP</div>
 
-I **built a LiDAR–LiDAR calibration network from scratch** with shared GroupNorm spherical encoders, **circular azimuth correlation**, and sensor-conditioned rotation/translation heads. The network reduced mean rotation error by **92% (5.00° → 0.40°)** in testing. I deployed it onboard, reducing mean fleet rotation error by **87% (1.45° → 0.19°)**. To carry calibration to new vehicles, I traced the network's residual bias to LiDAR ranging error and designed a **label-free onboard C++ Gauss–Newton solver** that jointly estimates the extrinsics and a **LiDAR range scale/bias model**, cutting unseen-vehicle rotation error **58%** below the network. As sole technical owner, I also built its data pipeline, distributed training, model export, and C++ integration.
+I **built a LiDAR–LiDAR calibration network from scratch** with shared GroupNorm spherical encoders, **circular azimuth correlation**, and sensor-conditioned rotation/translation heads. The network reduced mean rotation error by **92% (5.00° → 0.40°)** in testing. I deployed it onboard, reducing mean fleet rotation error by **87% (1.45° → 0.19°)**. To carry calibration to new vehicles, I traced the network's residual bias to LiDAR ranging error and designed a **label-free onboard C++ Gauss–Newton solver** that jointly estimates the extrinsics and a **LiDAR range scale/bias model**, reducing unseen-vehicle rotation error by **68%** relative to the neural network baseline. As sole technical owner, I also built its data pipeline, distributed training, model export, and C++ integration.
 
 <div class="project-metrics project-metrics-detail">
   <div><strong>87%</strong><span>less fleet rotation error</span></div>
   <div><strong>92%</strong><span>less rotation error · testing</span></div>
-  <div><strong>58%</strong><span>less error than the network · solver, unseen vehicles</span></div>
+  <div><strong>68%</strong><span>less rotation error vs. network baseline · solver, unseen vehicles</span></div>
   <div><strong>96%</strong><span>evaluated frames improved</span></div>
 </div>
 
 <div class="project-overview-grid">
   <article><span>01 · CHALLENGE</span><strong>One rig, multiple LiDAR viewpoints</strong><p>Small rotational offsets fragment the unified point cloud and quietly degrade the geometry consumed by downstream perception.</p></article>
   <article><span>02 · APPROACH</span><strong>Make displacement explicit</strong><p>Project both clouds into a shared spherical representation, then expose angular misalignment through circular azimuth correlation.</p></article>
-  <article><span>03 · OUTCOME</span><strong>Reduce fleet calibration error</strong><p>Onboard deployment reduced mean fleet rotation error by 87%, from 1.45° to 0.19°, with 96% of evaluated frames improved; on unseen vehicles, the geometric solver's error was 58% lower than the network's.</p></article>
+  <article><span>03 · OUTCOME</span><strong>Reduce fleet calibration error</strong><p>Onboard deployment reduced mean fleet rotation error by 87%, from 1.45° to 0.19°, with 96% of evaluated frames improved; on unseen vehicles, the geometric solver reduced rotation error by 68% relative to the network baseline.</p></article>
 </div>
 
 <nav class="case-study-index" aria-label="LiLiNet case study sections">
@@ -194,7 +194,7 @@ On vehicles represented in training, the network is highly accurate. On new vehi
 
 | Evaluation | Result |
 |---|---|
-| **Unseen vehicles · rotation error vs. the network** | **58% lower** |
+| **Unseen vehicles · rotation error vs. neural network baseline** | **68% lower** |
 | **Joint vs. per-frame estimation + aggregation** | **22% lower error** |
 | **Ablation · without the range model** | joint-solve error **more than doubled** |
 | **On-vehicle road test** | **16 / 16** solves passed health checks |

@@ -51,7 +51,7 @@ _styles: |
       <span>02</span>
       <div>
         <h3>Neural Network Design &amp; Geometric Optimization</h3>
-        <p>Designed and trained camera–LiDAR calibration with camera-conditioned FiLM and cross-modal attention, reducing rotation error by <strong>95% (2.95° → 0.14°)</strong> on an unseen vehicle. Built LiDAR–LiDAR calibration from scratch with shared spherical encoders and circular azimuth correlation, reducing mean rotation error by <strong>92% (5.00° → 0.40°)</strong> in testing. Traced the network's residual cross-vehicle bias to LiDAR ranging error, then designed a label-free onboard C++ Gauss–Newton solver that jointly estimates extrinsics and a LiDAR range scale/bias model, cutting unseen-vehicle rotation error <strong>58%</strong> below the network.</p>
+        <p>Designed and trained camera–LiDAR calibration with camera-conditioned FiLM and cross-modal attention, reducing rotation error by <strong>95% (2.95° → 0.14°)</strong> on an unseen vehicle. Built LiDAR–LiDAR calibration from scratch with shared spherical encoders and circular azimuth correlation, reducing mean rotation error by <strong>92% (5.00° → 0.40°)</strong> in testing. Traced the network's residual cross-vehicle bias to LiDAR ranging error, then designed a label-free onboard C++ Gauss–Newton solver that jointly estimates extrinsics and a LiDAR range scale/bias model, reducing unseen-vehicle rotation error by <strong>68%</strong> relative to the neural network baseline.</p>
       </div>
     </article>
     <article>

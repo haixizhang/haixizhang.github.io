@@ -68,11 +68,11 @@ horizontal: false
       <div class="industry-feature__status"><i aria-hidden="true"></i>Production · Deployed</div>
     </div>
     <h2><a href="{{ '/projects/lilinet-calibration/' | relative_url }}">Neural LiDAR–LiDAR Calibration</a></h2>
-    <p class="industry-feature__lead">Built a LiDAR–LiDAR calibration network from scratch with shared spherical encoders, circular azimuth correlation, and sensor-conditioned rotation/translation heads. Deployed the model onboard, reducing mean fleet rotation error by <strong>87% (1.45° → 0.19°)</strong>. For new vehicles, a label-free onboard Gauss–Newton solver with an explicit LiDAR range model cut rotation error <strong>58%</strong> below the network.</p>
+    <p class="industry-feature__lead">Built a LiDAR–LiDAR calibration network from scratch with shared spherical encoders, circular azimuth correlation, and sensor-conditioned rotation/translation heads. Deployed the model onboard, reducing mean fleet rotation error by <strong>87% (1.45° → 0.19°)</strong>. For new vehicles, a label-free onboard Gauss–Newton solver with an explicit LiDAR range model reduced unseen-vehicle rotation error by <strong>68%</strong> relative to the neural network baseline.</p>
     <div class="project-metrics">
       <div><strong>87%</strong><span>less fleet rotation error</span></div>
       <div><strong>92%</strong><span>less rotation error · testing</span></div>
-      <div><strong>58%</strong><span>less error than the network · solver, unseen vehicles</span></div>
+      <div><strong>68%</strong><span>less rotation error vs. network baseline · solver, unseen vehicles</span></div>
       <div><strong>96%</strong><span>evaluated frames improved</span></div>
     </div>
     <div class="industry-feature__footer">

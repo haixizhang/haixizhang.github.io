@@ -155,11 +155,11 @@ The deployed model improved both calibration accuracy on an unseen vehicle and f
 | Evaluation | Rotation error | Reprojection error |
 |---|---|---|
 | **Unseen vehicle** | **2.95° → 0.14° (−95%)** | **22.4 → 2.4 px (−89%)** |
-| **Fleet evaluation** | **−44%** | **−50%** |
+| **Fleet evaluation** | **≥85% lower** | **≥85% lower** |
 
 </div>
 
-The unseen-vehicle result uses the August deployed model. Fleet results use the current deployed model against nominal extrinsics, with **57% lower translation error** as well. Export and runtime checks verify preprocessing, numerical parity, and pose composition before onboard integration.
+The unseen-vehicle result uses the August deployed model. Fleet results use the current deployed model against nominal extrinsics, with **at least 85% lower translation error** as well. Export and runtime checks verify preprocessing, numerical parity, and pose composition before onboard integration.
 
 <details>
 <summary>October model iterations and offline comparison</summary>

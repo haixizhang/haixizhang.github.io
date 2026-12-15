@@ -1,28 +1,28 @@
 ---
 layout: page
-title: "LiLiNet: Production Neural LiDAR–LiDAR Calibration"
-description: Built and deployed LiDAR–LiDAR calibration from scratch, reducing fleet rotation error by 63%
+title: "LiLiNet: Neural and Geometric LiDAR–LiDAR Calibration"
+description: Built and deployed LiDAR–LiDAR calibration from scratch, reducing fleet rotation error by 87%, plus a label-free onboard Gauss–Newton solver with a LiDAR range model
 importance: 1
 category: industry
 related_publications: false
 permalink: /projects/lilinet-calibration/
 ---
 
-<div class="project-kicker">PRODUCTION ML · 3D GEOMETRY · END-TO-END OWNERSHIP</div>
+<div class="project-kicker">PRODUCTION ML · 3D GEOMETRY · NONLINEAR OPTIMIZATION · END-TO-END OWNERSHIP</div>
 
-I **built a LiDAR–LiDAR calibration network from scratch** with shared GroupNorm spherical encoders, **circular azimuth correlation**, and sensor-conditioned rotation/translation heads. The network reduced mean rotation error by **83% (4.86° → 0.83°)** in testing. I deployed it onboard, reducing fleet rotation error by **63% (0.93° → 0.35°)**. As sole technical owner, I also built its data pipeline, distributed training, model export, and C++ integration.
+I **built a LiDAR–LiDAR calibration network from scratch** with shared GroupNorm spherical encoders, **circular azimuth correlation**, and sensor-conditioned rotation/translation heads. The network reduced mean rotation error by **92% (5.00° → 0.40°)** in testing. I deployed it onboard, reducing mean fleet rotation error by **87% (1.45° → 0.19°)**. To carry calibration to new vehicles, I traced the network's residual bias to LiDAR ranging error and designed a **label-free onboard C++ Gauss–Newton solver** that jointly estimates the extrinsics and a **LiDAR range scale/bias model**, cutting unseen-vehicle rotation error **58%** below the network. As sole technical owner, I also built its data pipeline, distributed training, model export, and C++ integration.
 
 <div class="project-metrics project-metrics-detail">
-  <div><strong>63%</strong><span>less fleet rotation error</span></div>
-  <div><strong>83%</strong><span>less rotation error · testing</span></div>
+  <div><strong>87%</strong><span>less fleet rotation error</span></div>
+  <div><strong>92%</strong><span>less rotation error · testing</span></div>
+  <div><strong>58%</strong><span>less error than the network · solver, unseen vehicles</span></div>
   <div><strong>96%</strong><span>evaluated frames improved</span></div>
-  <div><strong>~20K</strong><span>training frames</span></div>
 </div>
 
 <div class="project-overview-grid">
   <article><span>01 · CHALLENGE</span><strong>One rig, multiple LiDAR viewpoints</strong><p>Small rotational offsets fragment the unified point cloud and quietly degrade the geometry consumed by downstream perception.</p></article>
   <article><span>02 · APPROACH</span><strong>Make displacement explicit</strong><p>Project both clouds into a shared spherical representation, then expose angular misalignment through circular azimuth correlation.</p></article>
-  <article><span>03 · OUTCOME</span><strong>Reduce fleet calibration error</strong><p>Onboard deployment reduced rotation error by 63%, from 0.93° to 0.35°, with 96% of evaluated frames improved.</p></article>
+  <article><span>03 · OUTCOME</span><strong>Reduce fleet calibration error</strong><p>Onboard deployment reduced mean fleet rotation error by 87%, from 1.45° to 0.19°, with 96% of evaluated frames improved; on unseen vehicles, the geometric solver's error was 58% lower than the network's.</p></article>
 </div>
 
 <nav class="case-study-index" aria-label="LiLiNet case study sections">
@@ -35,6 +35,7 @@ I **built a LiDAR–LiDAR calibration network from scratch** with shared GroupNo
   <a href="#collection">Collection</a>
   <a href="#evaluation">Evaluation</a>
   <a href="#deployment">Deployment</a>
+  <a href="#solver">Solver</a>
   <a href="#insights">Insights</a>
 </nav>
 
@@ -55,7 +56,7 @@ Cross-LiDAR misalignment reduces the geometric consistency of the unified point 
 
 <div id="formulation" class="project-stage-heading case-study-anchor"><span>01</span><div><small>GEOMETRIC FORMULATION</small><h3>Estimate a residual on SE(3)</h3></div></div>
 
-The initial extrinsics define how the two point clouds should meet in a shared frame. LiLiNet is a **local refiner around an existing rig**, targeting approximately **±2–3°** residual rotation. Rotation quality is measured intrinsically on SO(3). The training model includes a translation head, while production applies rotation only: blind-spot LiDAR ranging-scale bias makes the translation estimate unsuitable for rig write-back.
+The initial extrinsics define how the two point clouds should meet in a shared frame. LiLiNet is a **local refiner around an existing rig**, targeting approximately **±2–3°** residual rotation. Rotation quality is measured intrinsically on SO(3). The training model includes a translation head, while production applies rotation only: blind-spot LiDAR ranging-scale bias makes the translation estimate unsuitable for rig write-back. The [geometric solver](#solver) models this ranging error explicitly.
 
 <div class="geometry-derivation" aria-label="LiLiNet residual calibration formulation on SE(3)">
   <div class="geometry-derivation__label">RESIDUAL CALIBRATION ON SE(3)</div>
@@ -141,25 +142,18 @@ The training dataset contains approximately **20K paired LiDAR frames**, matchin
 
 <div id="evaluation" class="project-stage-heading case-study-anchor"><span>06</span><div><small>EVALUATION</small><h3>Reduce rotation error in testing and deployment</h3></div></div>
 
-The deployed model reduced fleet rotation error by **63% (0.93° → 0.35°)** and improved **96% of evaluated frames**. Testing also demonstrated recovery from larger initial misalignment:
+The deployed model reduced mean fleet rotation error by **87% (1.45° → 0.19°)** and improved **96% of evaluated frames**. Testing also demonstrated recovery from larger initial misalignment:
 
 <div class="project-results" markdown="1" role="region" aria-label="Evaluation results" tabindex="0">
 
 | Evaluation | Rotation error | Error reduction |
 |---|---|---|
-| **Deployed model · fleet evaluation** | **0.93° → 0.35°** | **63%** |
-| **Larger-misalignment testing** | **4.86° → 0.83°** | **83%** |
+| **Deployed model · fleet evaluation** | **1.45° → 0.19°** | **87%** |
+| **Larger-misalignment testing** | **5.00° → 0.40°** | **92%** |
 
 </div>
 
 Fleet figures evaluate the deployed model; the larger-misalignment result comes from a separate stress-test version.
-
-<details>
-<summary>Next-model evaluation</summary>
-
-An October candidate reduced rotation error by **76% (0.96° → 0.23°)** in a separate evaluation. It uses expanded data and revised calibration labels and has not been deployed. Label reliability and LiDAR ranging-scale errors remain under investigation.
-
-</details>
 
 <div id="deployment" class="project-stage-heading case-study-anchor"><span>07</span><div><small>PRODUCTION SYSTEM</small><h3>Carry the geometry contract onto the vehicle</h3></div></div>
 
@@ -172,15 +166,52 @@ I productionized the full path through **PyTorch → ONNX → TensorRT → C++**
 - Calibration-health classification, operational telemetry, parity dumps, recoverable diagnostics, and complete sensor-rig generation.
 - Rotation-only production updates that preserve established translations and handle incompatible sensor-frame conventions explicitly.
 
+<div id="solver" class="project-stage-heading case-study-anchor"><span>08</span><div><small>GEOMETRIC SOLVER</small><h3>Generalize to new vehicles by modeling the sensor</h3></div></div>
+
+On vehicles represented in training, the network is highly accurate. On new vehicles, its error rose. Controlled probes traced the residual to a **stable, vehicle-specific bias rather than frame noise**, and part of it to the blind-spot LiDAR's own **ranging error**: a physical sensor property the network cannot represent and that no amount of aggregation can average out. Instead of adding data or capacity, I treated it as a sensor-modeling problem and designed a **label-free, multi-frame Gauss–Newton solver** that runs onboard in **C++** and estimates the LiDAR's range error together with the extrinsics.
+
+<div class="geometry-derivation" aria-label="Joint multi-frame extrinsic and LiDAR range-model objective">
+  <div class="geometry-derivation__label">JOINT EXTRINSIC + RANGE-MODEL ESTIMATION</div>
+  <p>Blind-spot LiDAR ranges follow a scale/bias model, \(r^{\mathrm{meas}}=(1+s)\,r+b\). Every keyframe is corrected by the same model and aligned to main-LiDAR planes in one shared robust least-squares problem over eight parameters:</p>
+  <div class="geometry-derivation__equation">
+  \[
+    \min_{R,\,t,\,s,\,b}\;\sum_{k=1}^{K}\sum_{i}\rho\!\left(\mathbf n_{ki}^{\mathsf T}\big(R\,\mathbf p_{ki}(s,b)+t-\mathbf q_{ki}\big)\right)+\frac{s^2}{\sigma_s^2}+\frac{b^2}{\sigma_b^2}
+  \]
+  \[
+    \mathbf p_{ki}(s,b)=\mathbf o+\frac{r^{\mathrm{meas}}_{ki}-b}{1+s}\,\mathbf u_{ki},\qquad
+    \rho(e)=\frac{c^2}{2}\log\!\left(1+\frac{e^2}{c^2}\right)
+  \]
+  </div>
+  <p class="geometry-derivation__note">Each Gauss–Newton step updates rotation on SO(3) through the exponential map, \(R\leftarrow\exp([\delta\boldsymbol{\theta}]_\times)\,R\), jointly with \(t\), \(s\), and \(b\).</p>
+</div>
+
+- **Joint estimation instead of voting.** Voting over per-frame estimates cannot remove a bias that every frame shares, and a single frame cannot separate range scale from range bias. Stacking all keyframes into one normal equation makes *s* and *b* observable across ranges and viewpoints.
+- **Observability-aware keyframes.** Onboard keyframes are pooled at a minimum spacing in position and heading, then drawn spread across the drive rather than consecutively; spread keyframes consistently outperformed consecutive ones.
+- **Raster-native association.** Points are matched projectively to main-LiDAR cells in a small window on the same 256 × 1536 spherical raster used by the network, with closed-form PCA surface normals: fixed-shape and free of kd-trees.
+- **Robust by construction.** A Cauchy kernel, coarse-to-fine inlier gates, damping, and Gaussian priors on *s* and *b* stabilize the solve. A validity gate bounds the range bias and the correction, and consecutive solves must agree before the sensor rig is updated.
+
+<div class="project-results" markdown="1" role="region" aria-label="Geometric solver results" tabindex="0">
+
+| Evaluation | Result |
+|---|---|
+| **Unseen vehicles · rotation error vs. the network** | **58% lower** |
+| **Joint vs. per-frame estimation + aggregation** | **22% lower error** |
+| **Ablation · without the range model** | joint-solve error **more than doubled** |
+| **On-vehicle road test** | **16 / 16** solves passed health checks |
+
+</div>
+
+The two systems are complementary rather than redundant: the network remains the most accurate option on vehicles represented in its training data, while the solver needs no labels and follows new vehicles and sensor remounts. The ablations also showed that the explicit range model contributes more than joint estimation itself, confirming that the dominant error lived in the sensor, not in the pose.
+
 <h2 id="insights" class="case-study-anchor">Engineering and research depth</h2>
 
-I combined **network architecture, geometric learning, and controlled model diagnostics** to determine why a calibration model succeeds or fails. Controlled probes quantified a projection-mask shortcut, showed that residual error was dominated by stable cross-domain bias rather than frame noise, and demonstrated why simply increasing aggregation or model complexity could not solve new-domain behavior. These findings drove the data gates, noise curriculum, checkpoint-selection protocol, initialization strategy, and deployment decisions while retiring expensive approaches that did not improve the real operating point.
+I combined **network architecture, geometric learning, and controlled model diagnostics** to determine why a calibration model succeeds or fails. Controlled probes quantified a projection-mask shortcut, showed that residual error was dominated by stable cross-domain bias rather than frame noise, and demonstrated why simply increasing aggregation or model complexity could not solve new-domain behavior. These findings drove the data gates, noise curriculum, checkpoint-selection protocol, initialization strategy, and deployment decisions while retiring expensive approaches that did not improve the real operating point. The same diagnosis led directly to the geometric solver: once the residual was understood as a property of the sensor, modeling the sensor explicitly outperformed adding data or model capacity.
 
 The evaluation protocol also separates session-held-out accuracy from whole-vehicle generalization instead of conflating them—a critical distinction for production ML systems with limited ground-truth calibration data.
 
 ## Technology
 
-`Python` · `C++` · `PyTorch` · `PyTorch DistributedDataParallel` · `NCCL` · `Distributed Sampling` · `Distributed Evaluation` · `SyncBatchNorm` · `EMA Checkpointing` · `3D Geometry` · `Point Clouds` · `ONNX` · `TensorRT` · `CUDA` · `Eigen` · `Protobuf` · `Bazel` · `Airflow` · `Kubernetes` · `Sensor-Clock Synchronization` · `Data Curation` · `Sensor Fusion`
+`Python` · `C++` · `PyTorch` · `PyTorch DistributedDataParallel` · `NCCL` · `Distributed Sampling` · `Distributed Evaluation` · `SyncBatchNorm` · `EMA Checkpointing` · `3D Geometry` · `Point Clouds` · `Gauss–Newton` · `Nonlinear Least Squares` · `Robust Estimation` · `Lie-Group Optimization` · `LiDAR Range Modeling` · `ONNX` · `TensorRT` · `CUDA` · `Eigen` · `Protobuf` · `Bazel` · `Airflow` · `Kubernetes` · `Sensor-Clock Synchronization` · `Data Curation` · `Sensor Fusion`
 
 <a class="project-companion" href="{{ '/projects/lccnet-calibration/' | relative_url }}"><span>COMPANION SYSTEM</span><strong>LCCNet · Neural Camera–LiDAR Calibration</strong><b>View case study →</b></a>
 

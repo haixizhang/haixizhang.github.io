@@ -50,8 +50,8 @@ _styles: |
     <article>
       <span>02</span>
       <div>
-        <h3>Neural Network Design &amp; Training</h3>
-        <p>Designed and trained camera–LiDAR calibration with camera-conditioned FiLM and cross-modal attention, reducing rotation error by <strong>95% (2.95° → 0.14°)</strong> on an unseen vehicle. Built LiDAR–LiDAR calibration from scratch with shared spherical encoders and circular azimuth correlation, reducing mean rotation error by <strong>83% (4.86° → 0.83°)</strong> in testing.</p>
+        <h3>Neural Network Design &amp; Geometric Optimization</h3>
+        <p>Designed and trained camera–LiDAR calibration with camera-conditioned FiLM and cross-modal attention, reducing rotation error by <strong>95% (2.95° → 0.14°)</strong> on an unseen vehicle. Built LiDAR–LiDAR calibration from scratch with shared spherical encoders and circular azimuth correlation, reducing mean rotation error by <strong>92% (5.00° → 0.40°)</strong> in testing. Traced the network's residual cross-vehicle bias to LiDAR ranging error, then designed a label-free onboard C++ Gauss–Newton solver that jointly estimates extrinsics and a LiDAR range scale/bias model, cutting unseen-vehicle rotation error <strong>58%</strong> below the network.</p>
       </div>
     </article>
     <article>
@@ -65,7 +65,7 @@ _styles: |
       <span>04</span>
       <div>
         <h3>Production Deployment</h3>
-        <p>Deployed both calibration models through <strong>PyTorch → ONNX → TensorRT → C++</strong>, with numerical-parity checks, robust temporal aggregation, and sensor-rig updates. Fleet evaluation showed <strong>44% / 57%</strong> lower rotation/translation error for camera–LiDAR calibration and <strong>63% (0.93° → 0.35°)</strong> lower rotation error for LiDAR–LiDAR calibration.</p>
+        <p>Deployed both calibration models through <strong>PyTorch → ONNX → TensorRT → C++</strong>, with numerical-parity checks, robust temporal aggregation, and sensor-rig updates. Fleet evaluation showed <strong>at least 85%</strong> lower rotation, translation, and reprojection error for camera–LiDAR calibration and <strong>87% (1.45° → 0.19°)</strong> lower mean rotation error for LiDAR–LiDAR calibration.</p>
       </div>
     </article>
     <article>

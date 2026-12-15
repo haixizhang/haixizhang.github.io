@@ -68,18 +68,18 @@ horizontal: false
       <div class="industry-feature__status"><i aria-hidden="true"></i>Production · Deployed</div>
     </div>
     <h2><a href="{{ '/projects/lilinet-calibration/' | relative_url }}">Neural LiDAR–LiDAR Calibration</a></h2>
-    <p class="industry-feature__lead">Built a LiDAR–LiDAR calibration network from scratch with shared spherical encoders, circular azimuth correlation, and sensor-conditioned rotation/translation heads. Deployed the model onboard, reducing fleet rotation error by <strong>63% (0.93° → 0.35°)</strong>.</p>
+    <p class="industry-feature__lead">Built a LiDAR–LiDAR calibration network from scratch with shared spherical encoders, circular azimuth correlation, and sensor-conditioned rotation/translation heads. Deployed the model onboard, reducing mean fleet rotation error by <strong>87% (1.45° → 0.19°)</strong>. For new vehicles, a label-free onboard Gauss–Newton solver with an explicit LiDAR range model cut rotation error <strong>58%</strong> below the network.</p>
     <div class="project-metrics">
-      <div><strong>63%</strong><span>less fleet rotation error</span></div>
-      <div><strong>83%</strong><span>less rotation error · testing</span></div>
+      <div><strong>87%</strong><span>less fleet rotation error</span></div>
+      <div><strong>92%</strong><span>less rotation error · testing</span></div>
+      <div><strong>58%</strong><span>less error than the network · solver, unseen vehicles</span></div>
       <div><strong>96%</strong><span>evaluated frames improved</span></div>
-      <div><strong>~20K</strong><span>training frames</span></div>
     </div>
     <div class="industry-feature__footer">
       <div class="industry-feature__stack">
         <b>TECHNICAL CAPABILITIES</b>
         <div class="industry-feature__tags">
-          <span>Shared GroupNorm Encoders</span><span>Sensor Conditioning</span><span>Multi-Scale Pose Heads</span><span>Spherical Range Imaging</span><span>Circular Correlation</span><span>SO(3) / SE(3) Optimization</span><span>Distributed Training Systems</span><span>PyTorch DDP / NCCL</span><span>Motion-Aware Collection</span><span>Geometric Label Auditing</span>
+          <span>Shared GroupNorm Encoders</span><span>Sensor Conditioning</span><span>Multi-Scale Pose Heads</span><span>Spherical Range Imaging</span><span>Circular Correlation</span><span>SO(3) / SE(3) Optimization</span><span>Gauss–Newton Solver</span><span>LiDAR Range Modeling</span><span>Distributed Training Systems</span><span>PyTorch DDP / NCCL</span><span>Motion-Aware Collection</span><span>Geometric Label Auditing</span>
         </div>
       </div>
       <a class="industry-feature__cta" href="{{ '/projects/lilinet-calibration/' | relative_url }}">Explore the case study <span aria-hidden="true">↗</span></a>

@@ -16,7 +16,7 @@ nav: false
     <div class="resume-viewer__actions">
       <a
         class="btn btn-primary"
-        href="{{ '/output/pdf/Haixi_Zhang_Resume_ML_CV_Robotics.pdf' | relative_url }}?v=c34f3a8c2a20"
+        href="{{ '/output/pdf/Haixi_Zhang_Resume_ML_CV_Robotics.pdf' | relative_url }}?v=7c7fc9b80cd7"
         download="Haixi_Zhang_Resume.pdf"
       >
         <i class="fa-solid fa-download" aria-hidden="true"></i>
@@ -24,7 +24,7 @@ nav: false
       </a>
       <a
         class="btn btn-outline-primary"
-        href="{{ '/output/pdf/Haixi_Zhang_Resume_ML_CV_Robotics.pdf' | relative_url }}?v=c34f3a8c2a20"
+        href="{{ '/output/pdf/Haixi_Zhang_Resume_ML_CV_Robotics.pdf' | relative_url }}?v=7c7fc9b80cd7"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -35,13 +35,13 @@ nav: false
 
   <div class="resume-viewer__document" aria-label="Preview of Haixi Zhang's resume">
     <a
-      href="{{ '/output/pdf/Haixi_Zhang_Resume_ML_CV_Robotics.pdf' | relative_url }}?v=c34f3a8c2a20"
+      href="{{ '/output/pdf/Haixi_Zhang_Resume_ML_CV_Robotics.pdf' | relative_url }}?v=7c7fc9b80cd7"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Open the full PDF of Haixi Zhang's resume"
     >
       <img
-        src="{{ '/assets/img/resume-preview.png' | relative_url }}?v=c34f3a8c2a20"
+        src="{{ '/assets/img/resume-preview.png' | relative_url }}?v=7c7fc9b80cd7"
         alt="Haixi Zhang's one-page resume"
         width="1530"
         height="1980"

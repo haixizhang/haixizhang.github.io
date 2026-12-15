@@ -66,9 +66,9 @@ ninja.data = [{
           description: "Designed, trained, and deployed camera–LiDAR calibration that reduced rotation error by 95% on an unseen vehicle",
           section: "Projects",handler: () => {
               window.location.href = "/projects/lccnet-calibration/";
-            },},{id: "projects-lilinet-production-neural-lidar-lidar-calibration",
-          title: 'LiLiNet: Production Neural LiDAR–LiDAR Calibration',
-          description: "Built and deployed LiDAR–LiDAR calibration from scratch, reducing fleet rotation error by 63%",
+            },},{id: "projects-lilinet-neural-and-geometric-lidar-lidar-calibration",
+          title: 'LiLiNet: Neural and Geometric LiDAR–LiDAR Calibration',
+          description: "Built and deployed LiDAR–LiDAR calibration from scratch, reducing fleet rotation error by 87%, plus a label-free onboard Gauss–Newton solver with a LiDAR range model",
           section: "Projects",handler: () => {
               window.location.href = "/projects/lilinet-calibration/";
             },},{id: "projects-in-cabin-occupant-perception-system",

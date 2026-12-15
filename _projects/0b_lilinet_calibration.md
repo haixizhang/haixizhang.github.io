@@ -203,6 +203,14 @@ On vehicles represented in training, the network is highly accurate. On new vehi
 
 The two systems are complementary rather than redundant: the network remains the most accurate option on vehicles represented in its training data, while the solver needs no labels and follows new vehicles and sensor remounts. The ablations also showed that the explicit range model contributes more than joint estimation itself, confirming that the dominant error lived in the sensor, not in the pose.
 
+**Why not simply iterate on the network?** Because the limit was structural, not a matter of capacity or tuning:
+
+- **Supervision ceiling.** Training labels come from each vehicle's existing rig, which already carries the sensor's ranging bias; a supervised model can only approach its labels. The solver is label-free.
+- **Per-unit physics at test time.** Range scale and bias are physical parameters of each LiDAR unit. A new vehicle brings a never-seen unit, so the parameters must be estimated at test time rather than predicted from the training distribution.
+- **Observability.** Scale and bias separate only across many frames at different ranges. A single-frame network input does not contain that information, and voting over per-frame predictions cannot remove a bias they all share.
+
+I also evaluated a hybrid in which a network predicts per-cell and per-point weights for the solver; it did not meet the pre-set acceptance criterion and was not adopted. The natural next step closes the loop in the other direction: using the solver's range-corrected geometry to clean the training labels, so the network inherits the sensor model.
+
 <h2 id="insights" class="case-study-anchor">Engineering and research depth</h2>
 
 I combined **network architecture, geometric learning, and controlled model diagnostics** to determine why a calibration model succeeds or fails. Controlled probes quantified a projection-mask shortcut, showed that residual error was dominated by stable cross-domain bias rather than frame noise, and demonstrated why simply increasing aggregation or model complexity could not solve new-domain behavior. These findings drove the data gates, noise curriculum, checkpoint-selection protocol, initialization strategy, and deployment decisions while retiring expensive approaches that did not improve the real operating point. The same diagnosis led directly to the geometric solver: once the residual was understood as a property of the sensor, modeling the sensor explicitly outperformed adding data or model capacity.

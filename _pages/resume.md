@@ -2,21 +2,21 @@
 layout: default
 permalink: /resume/
 title: Resume
-description: Haixi Zhang - Machine Learning, Computer Vision, and Robotics Engineer
+description: "Haixi Zhang — Machine Learning Engineer | Computer Vision | Calibration & Optimization"
 nav: false
 ---
 
 <div class="resume-viewer">
   <header class="resume-viewer__header">
     <div>
-      <p class="resume-viewer__eyebrow">MACHINE LEARNING · COMPUTER VISION · ROBOTICS</p>
+      <p class="resume-viewer__eyebrow">MACHINE LEARNING ENGINEER · COMPUTER VISION · CALIBRATION &amp; OPTIMIZATION</p>
       <h1>Resume</h1>
       <p class="resume-viewer__description">Haixi Zhang — Machine Learning Engineer</p>
     </div>
     <div class="resume-viewer__actions">
       <a
         class="btn btn-primary"
-        href="{{ '/output/pdf/Haixi_Zhang_Resume_ML_CV_Robotics.pdf' | relative_url }}?v=bbe5ff500596"
+        href="{{ '/output/pdf/Haixi_Zhang_Resume_ML_CV_Robotics.pdf' | relative_url }}?v=c2db60f686f7"
         download="Haixi_Zhang_Resume.pdf"
       >
         <i class="fa-solid fa-download" aria-hidden="true"></i>
@@ -24,7 +24,7 @@ nav: false
       </a>
       <a
         class="btn btn-outline-primary"
-        href="{{ '/output/pdf/Haixi_Zhang_Resume_ML_CV_Robotics.pdf' | relative_url }}?v=bbe5ff500596"
+        href="{{ '/output/pdf/Haixi_Zhang_Resume_ML_CV_Robotics.pdf' | relative_url }}?v=c2db60f686f7"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -35,13 +35,13 @@ nav: false
 
   <div class="resume-viewer__document" aria-label="Preview of Haixi Zhang's resume">
     <a
-      href="{{ '/output/pdf/Haixi_Zhang_Resume_ML_CV_Robotics.pdf' | relative_url }}?v=bbe5ff500596"
+      href="{{ '/output/pdf/Haixi_Zhang_Resume_ML_CV_Robotics.pdf' | relative_url }}?v=c2db60f686f7"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Open the full PDF of Haixi Zhang's resume"
     >
       <img
-        src="{{ '/assets/img/resume-preview.png' | relative_url }}?v=bbe5ff500596"
+        src="{{ '/assets/img/resume-preview.png' | relative_url }}?v=c2db60f686f7"
         alt="Haixi Zhang's one-page resume"
         width="1530"
         height="1980"

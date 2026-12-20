@@ -1,0 +1,70 @@
+---
+layout: portfolio
+title: Camera–LiDAR calibration
+permalink: /work/camera-lidar/
+headline: "Camera–LiDAR calibration"
+description: "A camera-conditioned neural network for correcting sensor pose with cross-attention and geometric supervision."
+nav: false
+---
+
+<main class="frame article" id="main">
+  <a class="back" href="/#camera">← Industry work</a>
+  <article>
+    <div class="meta">Tensor Auto<span>Camera–LiDAR calibration</span></div>
+    <h1>Camera–LiDAR calibration<span>.</span></h1>
+    <p class="lead">
+      I trained and deployed a model that aligns 3D measurements with an image. On a vehicle held out of training, it reduced rotation error by
+      <strong>95%</strong> and reprojection error by <strong>89%</strong>.
+    </p>
+    <figure class="model-fig">
+      <img src="/assets/img/projects/lccnet_architecture.svg" alt="Camera and depth encoders, cross-attention, pose prediction and correction" />
+      <figcaption>
+        I projected the point cloud into the image using the starting calibration. The network predicts a correction that composes with that initial
+        pose.
+      </figcaption>
+      <details>
+        <summary>Enlarge architecture diagram</summary>
+        <div tabindex="0" aria-label="Scrollable full-size diagram">
+          <img
+            src="/assets/img/projects/lccnet_architecture.svg"
+            alt="Camera and depth encoders, cross-attention, pose prediction and correction"
+            loading="lazy"
+          />
+        </div>
+      </details>
+    </figure>
+    <div class="long">
+      <section>
+        <div class="role">01</div>
+        <div>
+          <h2>Find features that agree across sensors</h2>
+          <p>
+            A camera sees texture and color. A LiDAR measures distance and return intensity. I encoded each input separately and used bidirectional
+            cross-attention to find local correspondences. Coarser features captured the layout of the scene.
+          </p>
+        </div>
+      </section>
+      <section>
+        <div class="role">02</div>
+        <div>
+          <h2>Adapt to different cameras</h2>
+          <p>
+            I used a learned camera embedding to scale and shift features with FiLM. The model could account for the viewpoint while sharing most of
+            its weights across cameras.
+          </p>
+        </div>
+      </section>
+      <section>
+        <div class="role">03</div>
+        <div>
+          <h2>Check the corrected geometry</h2>
+          <p>
+            I trained with rotation and translation losses and a 3D point consistency term. I also measured reprojection error to see how far
+            projected points landed from their expected image positions.
+          </p>
+        </div>
+      </section>
+    </div>
+    <div class="article-end"><a href="/#camera">← Industry work</a><a href="/work/lidar-lidar/">LiDAR–LiDAR calibration →</a></div>
+  </article>
+</main>

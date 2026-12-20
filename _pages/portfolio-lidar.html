@@ -1,0 +1,70 @@
+---
+layout: portfolio
+title: LiDAR–LiDAR calibration
+permalink: /work/lidar-lidar/
+headline: "LiDAR–LiDAR calibration"
+description: "Aligning LiDARs with shared spherical encoders, circular correlation and sensor-conditioned pose estimation."
+nav: false
+---
+
+<main class="frame article" id="main">
+  <a class="back" href="/#lidar">← Industry work</a>
+  <article>
+    <div class="meta">Tensor Auto<span>LiDAR–LiDAR calibration</span></div>
+    <h1>LiDAR–LiDAR calibration<span>.</span></h1>
+    <p class="lead">
+      I built and deployed a network that aligns a roof LiDAR with blind-spot LiDARs. It reduced mean rotation error by
+      <strong>87% in fleet evaluation</strong>.
+    </p>
+    <figure class="model-fig">
+      <img src="/assets/img/projects/lilinet_architecture.svg" alt="Shared spherical encoders, circular correlation, and residual pose prediction" />
+      <figcaption>
+        Both point clouds go through a shared encoder. Circular correlation compares the features as one scan shifts around the full azimuth.
+      </figcaption>
+      <details>
+        <summary>Enlarge architecture diagram</summary>
+        <div tabindex="0" aria-label="Scrollable full-size diagram">
+          <img
+            src="/assets/img/projects/lilinet_architecture.svg"
+            alt="Shared spherical encoders, circular correlation, and residual pose prediction"
+            loading="lazy"
+          />
+        </div>
+      </details>
+    </figure>
+    <div class="long">
+      <section>
+        <div class="role">01</div>
+        <div>
+          <h2>Preserve the 360° field of view</h2>
+          <p>
+            I projected the scans onto spherical grids and encoded range, density and intensity. The same object can land at opposite edges of the
+            grid when a small rotation moves it across the azimuth seam.
+          </p>
+        </div>
+      </section>
+      <section>
+        <div class="role">02</div>
+        <div>
+          <h2>Measure angular shifts</h2>
+          <p>
+            With circular correlation, a feature leaving one side of the grid wraps around to the other. I combined that matching signal with coarse
+            scene context and conditioned the pose prediction on sensor position.
+          </p>
+        </div>
+      </section>
+      <section>
+        <div class="role">03</div>
+        <div>
+          <h2>Follow the remaining error</h2>
+          <p>
+            Even after aggregating predictions across frames, some vehicles still showed consistent misalignment. I checked how the residuals varied
+            with distance. That investigation led to a geometric solver that accounts for range error. Its 68% reduction uses this network as the
+            baseline in a separate test on unseen vehicles.
+          </p>
+        </div>
+      </section>
+    </div>
+    <div class="article-end"><a href="/#lidar">← Industry work</a><a href="/work/gauss-newton/">Gauss–Newton solver →</a></div>
+  </article>
+</main>

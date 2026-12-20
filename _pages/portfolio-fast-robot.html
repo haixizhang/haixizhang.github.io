@@ -1,0 +1,296 @@
+---
+layout: portfolio
+title: Cornell Fast Robots
+permalink: /work/fast-robot/
+headline: "Cornell Fast Robots"
+description: "Mapping, localization and PID control on an RC car at Cornell, with an eight-leg route and videos of three physical tests."
+nav: false
+scripts: [route]
+---
+
+<main class="frame article fast-guide" id="main">
+  <a class="back" href="/#fast"><span>←</span> Research &amp; robotics</a>
+  <article>
+    <div class="meta">Cornell University<span>ECE 5160 · Fast Robots</span></div>
+    <h1>
+      Teaching an RC car<br />
+      to follow a route<span>.</span>
+    </h1>
+    <p class="lead">
+      I built a map from range scans, tested localization on the car and programmed an eight-leg route. The car reached the first four waypoints in
+      <strong>about 20 seconds</strong>. The next turn exposed a problem I hadn’t seen when testing each controller on its own.
+    </p>
+    <div class="case-actions">
+      <a href="#runs" class="primary"
+        >Watch the runs <svg><use href="#down" /></svg></a
+      ><a href="#labs">From Lab 1 to Lab 12 ↓</a>
+    </div>
+    <section class="fast-section" id="course">
+      <h2>From waypoints to motor commands</h2>
+      <p>
+        I started at (−4, −3), facing the west wall. With the front sensor just 30 cm from the wall, I had a clean reading to start from. I backed
+        away and added a waypoint at (2, −1) to line up the next right-angle turn.
+      </p>
+      <div class="route">
+        <figure>
+          <svg
+            viewBox="-4 11 574 439"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Planned route in the lab arena from the lower-left start to eight targets. The first four targets are marked in blue."
+          >
+            <defs>
+              <clipPath id="arena"><polygon points="7,437 559,437 559,23 145,23 145,207 7,207" /></clipPath>
+            </defs>
+            <polygon points="7,437 559,437 559,23 145,23 145,207 7,207" fill="#fff" stroke="#6b7c96" stroke-width="3" />
+            <g clip-path="url(#arena)" stroke="#e0e6ef" stroke-width="1">
+              <path d="M30 23V437" />
+              <path d="M76 23V437" />
+              <path d="M122 23V437" />
+              <path d="M168 23V437" />
+              <path d="M214 23V437" />
+              <path d="M260 23V437" />
+              <path d="M306 23V437" />
+              <path d="M352 23V437" />
+              <path d="M398 23V437" />
+              <path d="M444 23V437" />
+              <path d="M490 23V437" />
+              <path d="M536 23V437" />
+              <path d="M7 414H559" />
+              <path d="M7 368H559" />
+              <path d="M7 322H559" />
+              <path d="M7 276H559" />
+              <path d="M7 230H559" />
+              <path d="M7 184H559" />
+              <path d="M7 138H559" />
+              <path d="M7 92H559" />
+              <path d="M7 46H559" />
+            </g>
+            <g fill="#c5d1e0" stroke="#889ab1" stroke-width="1.5">
+              <rect x="237" y="345" width="46" height="92" />
+              <rect x="375" y="161" width="92" height="92" />
+            </g>
+            <g stroke-width="5" stroke-linecap="round" fill="none">
+              <polyline points="76,368 168,276" stroke="#244cef" />
+              <polyline points="168,276 306,276" stroke="#244cef" />
+              <polyline points="306,276 352,276" stroke="#244cef" />
+              <polyline points="352,276 352,368" stroke="#244cef" />
+              <polyline points="352,368 490,368" stroke="#475d79" stroke-dasharray="8 9" />
+              <polyline points="490,368 490,92" stroke="#475d79" stroke-dasharray="8 9" />
+              <polyline points="490,92 260,92" stroke="#475d79" stroke-dasharray="8 9" />
+              <polyline points="260,92 260,230" stroke="#475d79" stroke-dasharray="8 9" />
+            </g>
+            <g transform="translate(76 368)">
+              <circle r="15.5" fill="#0b786c" stroke="#0b786c" stroke-width="2" />
+              <text y="6.8" font-size="20" font-weight="700" text-anchor="middle" fill="white">S</text>
+            </g>
+            <g transform="translate(168 276)">
+              <circle id="ring1" class="ring" r="21" fill="none" stroke="#b55413" stroke-width="3" />
+              <circle r="15.5" fill="#244cef" stroke="#244cef" stroke-width="2" />
+              <text y="6.8" font-size="20" font-weight="700" text-anchor="middle" fill="white">1</text>
+            </g>
+            <g transform="translate(306 276)">
+              <circle id="ring2" class="ring" r="21" fill="none" stroke="#b55413" stroke-width="3" />
+              <circle r="15.5" fill="#244cef" stroke="#244cef" stroke-width="2" />
+              <text y="6.8" font-size="20" font-weight="700" text-anchor="middle" fill="white">2</text>
+            </g>
+            <g transform="translate(352 276)">
+              <circle id="ring3" class="ring" r="21" fill="none" stroke="#b55413" stroke-width="3" />
+              <circle r="15.5" fill="#244cef" stroke="#244cef" stroke-width="2" />
+              <text y="6.8" font-size="20" font-weight="700" text-anchor="middle" fill="white">3</text>
+            </g>
+            <g transform="translate(352 368)">
+              <circle id="ring4" class="ring current" r="21" fill="none" stroke="#b55413" stroke-width="3" />
+              <circle r="15.5" fill="#244cef" stroke="#244cef" stroke-width="2" />
+              <text y="6.8" font-size="20" font-weight="700" text-anchor="middle" fill="white">4</text>
+            </g>
+            <g transform="translate(490 368)">
+              <circle id="ring5" class="ring" r="21" fill="none" stroke="#b55413" stroke-width="3" />
+              <circle r="15.5" fill="#fff" stroke="#475d79" stroke-width="2" />
+              <text y="6.8" font-size="20" font-weight="700" text-anchor="middle" fill="#475d79">5</text>
+            </g>
+            <g transform="translate(490 92)">
+              <circle id="ring6" class="ring" r="21" fill="none" stroke="#b55413" stroke-width="3" />
+              <circle r="15.5" fill="#fff" stroke="#475d79" stroke-width="2" />
+              <text y="6.8" font-size="20" font-weight="700" text-anchor="middle" fill="#475d79">6</text>
+            </g>
+            <g transform="translate(260 92)">
+              <circle id="ring7" class="ring" r="21" fill="none" stroke="#b55413" stroke-width="3" />
+              <circle r="15.5" fill="#fff" stroke="#475d79" stroke-width="2" />
+              <text y="6.8" font-size="20" font-weight="700" text-anchor="middle" fill="#475d79">7</text>
+            </g>
+            <g transform="translate(260 230)">
+              <circle id="ring8" class="ring" r="21" fill="none" stroke="#b55413" stroke-width="3" />
+              <circle r="15.5" fill="#fff" stroke="#475d79" stroke-width="2" />
+              <text y="6.8" font-size="20" font-weight="700" text-anchor="middle" fill="#475d79">8</text>
+            </g>
+            <text x="19" y="192" fill="#52647c" font-size="18" font-weight="600">1 tile = 1 ft</text>
+          </svg>
+          <figcaption><span>First four targets</span><span>Rest of the plan</span></figcaption>
+        </figure>
+        <div class="route-card">
+          <div class="meta">Motion script<span>Lab 12</span></div>
+          <h3>Explore the eight legs</h3>
+          <p>Choose a leg to see the command I sent over Bluetooth.</p>
+          <div class="leg-choice" role="group" aria-label="Choose a leg">
+            <button type="button" data-leg="1" data-point="(-2, -1)" data-turn="+45°" data-distance="1250 mm" aria-label="Leg 1" aria-pressed="false">
+              1</button
+            ><button type="button" data-leg="2" data-point="(1, -1)" data-turn="-45°" data-distance="1960 mm" aria-label="Leg 2" aria-pressed="false">
+              2</button
+            ><button type="button" data-leg="3" data-point="(2, -1)" data-turn="0°" data-distance="2090 mm" aria-label="Leg 3" aria-pressed="false">
+              3</button
+            ><button type="button" data-leg="4" data-point="(2, -3)" data-turn="+90°" data-distance="330 mm" aria-label="Leg 4" aria-pressed="true">
+              4</button
+            ><button type="button" data-leg="5" data-point="(5, -3)" data-turn="+90°" data-distance="330 mm" aria-label="Leg 5" aria-pressed="false">
+              5</button
+            ><button type="button" data-leg="6" data-point="(5, 3)" data-turn="+90°" data-distance="330 mm" aria-label="Leg 6" aria-pressed="false">
+              6</button
+            ><button type="button" data-leg="7" data-point="(0, 3)" data-turn="+90°" data-distance="700 mm" aria-label="Leg 7" aria-pressed="false">
+              7</button
+            ><button type="button" data-leg="8" data-point="(0, 0)" data-turn="+90°" data-distance="800 mm" aria-label="Leg 8" aria-pressed="false">
+              8
+            </button>
+          </div>
+          <dl aria-live="polite" aria-atomic="true">
+            <div>
+              <dt>Target (ft)</dt>
+              <dd id="coords">(2, -3)</dd>
+            </div>
+            <div>
+              <dt>Relative turn</dt>
+              <dd id="degrees">+90°</dd>
+            </div>
+            <div>
+              <dt>Wall distance</dt>
+              <dd id="distance">330 mm</dd>
+            </div>
+          </dl>
+          <p class="side-note">The distance is the gap the front sensor should read at the stop. The car could back up to increase that gap.</p>
+        </div>
+      </div>
+      <p class="figure-note">Planned course from the notebook. The lines connect target positions. They don’t represent a measured trajectory.</p>
+    </section>
+    <section class="fast-section reasoning">
+      <h2>Why I used two PID loops</h2>
+      <p>
+        On my laptop, a Bayes filter update and a new A* plan took about 55 seconds. A straight move took about four. Since I knew the course, I
+        converted each leg to a relative turn and a wall-distance target ahead of time.
+      </p>
+      <p>
+        My Python notebook sent commands over Bluetooth to the Artemis board. The yaw controller used IMU feedback to turn. The distance controller
+        then used a time-of-flight sensor to stop. Each move used feedback. The notebook relied on fixed waits to hand off control.
+      </p>
+    </section>
+    <section class="fast-section" id="runs">
+      <div class="meta">Lab 12<span>Three hardware tests</span></div>
+      <h2>Where the car got stuck</h2>
+      <div class="runs-layout">
+        <figure>
+          <img src="/assets/img/fast-robot.jpg" alt="The marked Fast Robots course and RC car" loading="lazy" />
+          <figcaption>Course setup · Cornell Fast Robots</figcaption>
+        </figure>
+        <div class="run-list">
+          <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=nq5KKXG626w" rel="noopener" target="_blank"
+            ><div>
+              <small>01 &nbsp; / &nbsp; 0:40</small>
+              <h3>
+                First four waypoints <svg><use href="#ne" /></svg>
+              </h3>
+              <p>This section worked in nearly every one of about a dozen attempts. The next 90° turn could overshoot by 25–30° or fail to start.</p>
+            </div></a
+          >
+          <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=0DP2743Wh8g" rel="noopener" target="_blank"
+            ><div>
+              <small>02 &nbsp; / &nbsp; 0:14</small>
+              <h3>
+                Restart at the turn <svg><use href="#ne" /></svg>
+              </h3>
+              <p>
+                I restarted at (5, −3). The first turn worked, but the car stalled again at (5, 3). Changing gains and wait times didn’t reliably fix
+                it.
+              </p>
+            </div></a
+          >
+          <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=MAyJwJsSnz0" rel="noopener" target="_blank"
+            ><div>
+              <small>03 &nbsp; / &nbsp; 1:12</small>
+              <h3>
+                Same code, second car <svg><use href="#ne" /></svg>
+              </h3>
+              <p>
+                After finding a loose motor driver connection, I tried a classmate’s car. It turned more reliably but struggled to stop on the last
+                two long stretches.
+              </p>
+            </div></a
+          >
+        </div>
+      </div>
+      <p class="figure-note">Each test opens the original video on YouTube.</p>
+      <aside class="takeaway">
+        <h3>What I’d change</h3>
+        <p>
+          I’d let the firmware start the next move only after the previous controller reports a settled state, with a timeout to stop the car safely.
+          I’d log the active controller, yaw, range and motor commands together to check for overlap.
+        </p>
+      </aside>
+    </section>
+    <section class="fast-section" id="labs">
+      <div class="hardware-gallery">
+        <figure>
+          <img alt="RC car build from the motor control lab" src="/assets/portfolio/hardware.jpg" loading="lazy" />
+          <figcaption>Lab 4 · Motor control</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/portfolio/arena.jpg" alt="Fast Robots lab arena with walls and obstacles" loading="lazy" />
+          <figcaption>Lab 12 · Test course</figcaption>
+        </figure>
+      </div>
+      <h2>How the pieces came together</h2>
+      <div class="lab-list">
+        <details>
+          <summary><span>01–04</span>Sensors, telemetry and drive</summary>
+          <p>
+            I connected an Artemis board to a Jupyter notebook over Bluetooth, logged IMU and time-of-flight data, and tuned the motor commands for
+            straight runs and pivots.
+          </p>
+        </details>
+        <details>
+          <summary><span>05–08</span>Distance, yaw and braking</summary>
+          <p>
+            I built separate controllers for distance and heading and used a Kalman filter to predict motion between range readings. In Lab 8 the car
+            approached a wall, braked, turned about 175° and drove away.
+          </p>
+        </details>
+        <details>
+          <summary><span>09</span>Building a map from scans</summary>
+          <p>
+            At each known pose I sampled 15 headings, taking five range readings per heading. I accounted for the sensor offset, transformed the scans
+            into a common frame and reconstructed the walls as line segments.
+          </p>
+        </details>
+        <details open>
+          <summary><span>10–11</span>Localizing in simulation and on the car</summary>
+          <p>
+            I tested grid-based Bayes localization in simulation. On the car, I took a full scan at each of four stationary test positions. Using 18
+            headings per scan, I localized the car to roughly one floor tile. Similar-looking walls made some positions harder to distinguish.
+          </p>
+        </details>
+        <details>
+          <summary><span>12</span>Executing the route</summary>
+          <p>
+            I translated the known course into eight turn-and-drive commands. The car sometimes stalled when switching between turns and straight
+            moves, even though each PID worked on its own. I suspected overlap between controllers and tested the same code on a second chassis.
+          </p>
+        </details>
+      </div>
+    </section>
+    <div class="article-end">
+      <a href="/#fast">← Back to robotics</a
+      ><a rel="noopener" target="_blank" href="https://haixizhang.github.io/FastRobot/"
+        >Original lab reports <svg><use href="#ne" /></svg></a
+      ><a rel="noopener" target="_blank" href="https://github.com/haixizhang/FastRobot/tree/main/code"
+        >Code <svg><use href="#ne" /></svg
+      ></a>
+    </div>
+  </article>
+</main>

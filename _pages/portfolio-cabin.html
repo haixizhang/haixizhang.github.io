@@ -1,0 +1,69 @@
+---
+layout: portfolio
+title: In-cabin perception
+permalink: /work/in-cabin/
+headline: "In-cabin perception"
+description: "Combining body keypoints, seat geometry, depth and posture classification to understand occupants across rows."
+nav: false
+---
+
+<main class="frame article" id="main">
+  <a class="back" href="/#cabin">← Industry work</a>
+  <article>
+    <div class="meta">Tensor Auto<span>In-cabin perception</span></div>
+    <h1>In-cabin perception<span>.</span></h1>
+    <p class="lead">
+      Rear-seat passengers leaning forward were easy to miss. Across <strong>147 held-out cases</strong>, I reduced misses from
+      <strong>41 to 2</strong> without increasing false positives on empty seats.
+    </p>
+    <figure class="model-fig">
+      <img src="/assets/img/projects/oms_architecture.svg" alt="Occupant detection, posture, depth and temporal fusion into one result per seat" />
+      <figcaption>
+        The system connects body keypoints, seat crops, depth and vehicle signals to a per-seat output with confidence and validity flags.
+      </figcaption>
+      <details>
+        <summary>Enlarge architecture diagram</summary>
+        <div tabindex="0" aria-label="Scrollable full-size diagram">
+          <img
+            src="/assets/img/projects/oms_architecture.svg"
+            alt="Occupant detection, posture, depth and temporal fusion into one result per seat"
+            loading="lazy"
+          />
+        </div>
+      </details>
+    </figure>
+    <div class="long">
+      <section>
+        <div class="role">01</div>
+        <div>
+          <h2>Associate people with seats</h2>
+          <p>
+            I fine-tuned RTMO-s to detect body keypoints and used hip locations to associate people with seats. I trained a ResNet-18 with separate
+            heads for occupancy and posture.
+          </p>
+        </div>
+      </section>
+      <section>
+        <div class="role">02</div>
+        <div>
+          <h2>Track the same occupant over time</h2>
+          <p>
+            I combined iToF depth with seat geometry to estimate where a person sat. I aggregated repeated vision-language model predictions for
+            occupant attributes and reset that history when the occupant changed.
+          </p>
+        </div>
+      </section>
+      <section>
+        <div class="role">03</div>
+        <div>
+          <h2>Evaluate each task separately</h2>
+          <p>
+            In a separate front-seat evaluation, occupancy accuracy was 98.7%. I measured posture on samples labeled as occupied, so missed detections
+            wouldn’t obscure posture errors. Three-class posture accuracy was 96.3% on that set.
+          </p>
+        </div>
+      </section>
+    </div>
+    <div class="article-end"><a href="/#cabin">← Industry work</a><a href="/#training">ML infrastructure →</a></div>
+  </article>
+</main>

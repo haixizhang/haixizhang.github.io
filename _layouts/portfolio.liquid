@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Haixi Zhang —
+      {{ page.headline | escape }}
+    </title>
+    <meta name="description" content="{{ page.description | escape }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Haixi Zhang — {{ page.headline | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ '/assets/img/prof_pic_2026_blue.png' | absolute_url }}">
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23234aff' stroke-width='6' d='M7 2v28M25 2v28M7 16h18'/%3E%3C/svg%3E"
+    >
+    <link rel="preload" as="font" type="font/woff2" href="/assets/portfolio/inter.woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/portfolio/base.css">
+    {% if page.permalink == '/' %}
+      <link rel="stylesheet" href="/assets/portfolio/home.css">
+    {% else %}
+      <link rel="stylesheet" href="/assets/portfolio/article.css">
+      {% if page.permalink == '/resume/' %}
+        <link rel="stylesheet" href="/assets/portfolio/resume.css">
+      {% endif %}
+    {% endif %}
+    <link rel="stylesheet" href="/assets/portfolio/theme.css">
+    {% if page.permalink == '/' %}
+      <link rel="stylesheet" href="/assets/portfolio/landing.css">
+    {% endif %}
+    <script src="/assets/portfolio/menu.js" defer></script>
+    {% for script in page.scripts %}
+      <script src="/assets/portfolio/{{ script }}.js" defer></script>
+    {% endfor %}
+  </head>
+  <body id="top">
+    <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+      <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8"/></symbol>
+      <symbol id="rotate" viewBox="0 0 24 24"><path d="M19 18c2-1 3-2.5 3-5 0-4-4-6-10-6S2 9 2 13s5 6 11 6h1m-4-4 4 4-4 4"/></symbol>
+      <symbol id="github" viewBox="0 0 24 24"><path d="M8.1 21.5v-3c-3.9 1.1-4.2-1.8-5.4-2.1M15.9 21.5v-3a3.7 3.7 0 0 0-.8-2.7c3.2-.3 6.4-1.5 6.4-6.3 0-1.5-.5-2.7-1.4-3.7.2-.7.6-2.2-.2-3.9 0 0-1.6-.3-4.1 1.4a14.9 14.9 0 0 0-7.6 0C5.7 1.6 4.1 1.9 4.1 1.9c-.8 1.7-.4 3.2-.2 3.9A5.3 5.3 0 0 0 2.5 9.5c0 4.8 3.2 6 6.4 6.3a3.7 3.7 0 0 0-.8 2.7"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="schema" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="1"/><rect x="2" y="16" width="7" height="6" rx="1"/><rect x="15" y="16" width="7" height="6" rx="1"/><path d="M12 8v4M5.5 16v-4h13v4"/></symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="frame">
+      <a href="/#top" class="brand" aria-label="Haixi Zhang">
+        <svg class="hz" viewBox="0 0 64 35" aria-hidden="true">
+          <path fill="currentColor" d="M0 1h7v13h12V1h7v33h-7V20H7v14H0zM31 1h25v5L39 28h15v6H29v-5L46 7H31z"/><circle fill="var(--blue)" cx="60.5" cy="30.5" r="3.5"/>
+        </svg>
+      </a>
+      <nav aria-label="Main">
+        <button type="button" id="menuButton" aria-expanded="false" aria-controls="menuItems">
+          Menu
+          <svg viewBox="0 0 24 24">
+            <path d="m5 9 7 7 7-7"/>
+          </svg>
+        </button>
+        <div id="menuItems">
+          <a href="/#about">About</a><a href="/#industry">Industry</a><a href="/#robotics">Robotics</a><a href="#contact">Contact</a>
+        </div>
+        <a class="resume" href="/resume/"
+          >Resume
+          <svg viewBox="0 0 24 24">
+            <path d="M6 3h8l5 5v13H5V3zM14 3v6h5M9 13h6m-6 4h5"/>
+          </svg>
+        </a>
+      </nav>
+    </header>
+    {{ content }}
+    <footer id="contact">
+      <div class="frame">
+        <div>
+          <span class="meta">GET IN TOUCH</span
+          ><a href="mailto:haixizhang02@gmail.com"
+            >haixizhang02@gmail.com
+            <svg>
+              <use href="#ne"/>
+            </svg>
+          </a>
+        </div>
+        <div class="links">
+          <a target="_blank" rel="noopener" href="https://github.com/haixizhang"
+            >GitHub
+            <svg>
+              <use href="#ne"/>
+            </svg></a
+          ><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/haixi-zhang-b83104251/"
+            >LinkedIn
+            <svg>
+              <use href="#ne"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

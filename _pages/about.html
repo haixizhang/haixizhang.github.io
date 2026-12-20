@@ -1,0 +1,613 @@
+---
+layout: portfolio
+title: about
+permalink: /
+headline: "Machine Learning & Computer Vision Engineer"
+description: "Haixi Zhang builds computer vision, sensor calibration and robotics systems, from data pipelines and model training to deployment on vehicles."
+nav: false
+scripts: [ui, scan, arm, visuals]
+---
+
+<main id="main">
+  <section class="bio frame" id="about" aria-labelledby="intro-name">
+    <div class="bio-heading">
+      <div class="eyebrow">
+        <span class="role">ABOUT ME</span
+        ><span class="location"
+          ><svg><use href="#pin" /></svg>San Jose, CA</span
+        >
+      </div>
+      <h1 id="intro-name">Hi, I’m <b>Haixi Zhang</b><span>.</span></h1>
+      <p class="lead">I’m a machine learning engineer working on computer vision, robotics, and production ML systems.</p>
+    </div>
+    <div class="portrait-wrap">
+      <img
+        class="profile-photo"
+        src="/assets/img/prof_pic_2026_blue.png"
+        width="1122"
+        height="1402"
+        alt="Haixi Zhang standing by a window overlooking the city skyline"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="bio-detail">
+      <p>
+        At <b>Tensor Auto</b>, I designed two sensor calibration networks, trained them in PyTorch, and deployed them on vehicles using TensorRT and
+        C++. I also built a vision system that detects passengers and recognizes their posture.
+      </p>
+      <p>I studied electrical and computer engineering at <b>Cornell University</b> (M.Eng.) and the <b>University of Rochester</b> (B.S.).</p>
+      <div class="actions">
+        <a class="primary" href="#focus"
+          >Explore my work <svg><use href="#down" /></svg
+        ></a>
+        <a target="_blank" rel="noopener" href="https://github.com/haixizhang"
+          ><svg><use href="#github" /></svg>GitHub</a
+        ><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/haixi-zhang-b83104251/"
+          >LinkedIn <svg class="small"><use href="#ne" /></svg
+        ></a>
+      </div>
+    </div>
+  </section>
+  <section class="focus-band" id="focus" aria-labelledby="focus-title">
+    <div class="hero frame">
+      <div class="intro">
+        <h2 id="focus-title">Machine Learning<br /><span>&amp;</span> Computer Vision<br />Engineer<span>.</span></h2>
+        <dl class="outcomes" aria-label="Selected results at Tensor Auto">
+          <div>
+            <dt>Calibration models deployed</dt>
+            <dd>2</dd>
+          </div>
+          <div>
+            <dt>Driving logs processed</dt>
+            <dd>17+ TB</dd>
+          </div>
+          <div>
+            <dt>Camera–LiDAR training time</dt>
+            <dd>~60 <span>→</span> &lt;5 h</dd>
+          </div>
+        </dl>
+        <a class="jump" href="#industry"
+          >See industry work <svg><use href="#down" /></svg
+        ></a>
+      </div>
+      <figure class="scanner" aria-label="Synthetic LiDAR alignment demo">
+        <div class="scan-area">
+          <canvas
+            id="cloud"
+            width="1050"
+            height="690"
+            aria-label="Synthetic LiDAR point cloud of a car. Drag or use the arrow keys to rotate the view. Home resets the view."
+            tabindex="0"
+          ></canvas>
+          <span class="scan-label">Synthetic LiDAR</span>
+          <button type="button" id="resetView" hidden aria-label="Reset vehicle view">
+            <svg><use href="#rotate" /></svg>Reset view
+          </button>
+        </div>
+        <figcaption>
+          <span class="legend"
+            ><svg><use href="#rotate" /></svg>Drag to rotate</span
+          ><button id="offset" type="button" aria-pressed="false" aria-controls="cloud">
+            <svg viewBox="0 0 24 24">
+              <circle cx="9" cy="11" r="7" />
+              <circle cx="15" cy="13" r="7" /></svg
+            ><span>Simulate misalignment</span>
+          </button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="work frame" id="industry" aria-labelledby="industry-title">
+    <div class="line">
+      <h2 id="industry-title">Industry work</h2>
+      <div class="meta employer">Tensor Auto<span>2025–Present</span></div>
+    </div>
+    <div class="features">
+      <article id="camera" class="photo-case">
+        <div class="scene camera" style="--cut: 44%">
+          <div class="pred"></div>
+          <div class="raw"></div>
+          <span class="before">Before</span><span class="after">After</span>
+          <span class="divider"
+            ><b
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4" /></svg></b
+          ></span>
+          <input type="range" min="0" max="100" value="44" aria-label="Camera–LiDAR illustration, percentage showing the original misalignment" />
+        </div>
+        <div class="meta">01<span>Cross-attention · FiLM</span></div>
+        <h3>
+          <a href="/work/camera-lidar/">Camera–LiDAR neural calibration <span>→</span></a>
+        </h3>
+        <p>
+          I trained a network to correct the relative pose of a camera and a LiDAR. On a vehicle held out of training, rotation error fell 95% and
+          reprojection error fell 89%.
+        </p>
+        <div class="measurement">
+          <div class="metric-big">−95%</div>
+          <div class="metric-text"><b>Rotation error</b><small>Held-out vehicle</small></div>
+          <div class="metric-from"><span>2.95°</span> → <b>0.14°</b></div>
+        </div>
+        <button class="diagram-link" data-figure="camera" type="button">
+          <svg aria-hidden="true"><use href="#schema" /></svg>View Camera–LiDAR architecture
+        </button>
+      </article>
+      <article id="lidar" class="photo-case">
+        <div class="scene lidar" style="--cut: 56%">
+          <div class="pred"></div>
+          <div class="raw"></div>
+          <span class="before">Before</span><span class="after">After</span>
+          <span class="divider"
+            ><b
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4" /></svg></b
+          ></span>
+          <input type="range" min="0" max="100" value="56" aria-label="LiDAR–LiDAR illustration, percentage showing the original misalignment" />
+        </div>
+        <div class="meta">02<span>Spherical encoding · Circular correlation</span></div>
+        <h3>
+          <a href="/work/lidar-lidar/">LiDAR–LiDAR neural calibration <span>→</span></a>
+        </h3>
+        <p>
+          I mapped both scans onto spherical grids and used circular correlation to estimate their relative heading. The model reduced mean rotation
+          error by 87% in fleet evaluation.
+        </p>
+        <div class="measurement">
+          <div class="metric-big">−87%</div>
+          <div class="metric-text"><b>Mean rotation error</b><small>Fleet evaluation</small></div>
+          <div class="metric-from"><span>1.45°</span> → <b>0.19°</b></div>
+        </div>
+        <button class="diagram-link" data-figure="lidar" type="button">
+          <svg aria-hidden="true"><use href="#schema" /></svg>View LiDAR–LiDAR architecture
+        </button>
+      </article>
+    </div>
+    <p class="disclosure">Drag to compare the synthetic scenes. Metrics come from vehicle evaluations.</p>
+    <div class="case-list">
+      <article id="solver">
+        <div class="story">
+          <div class="meta">03<span>Geometric optimization · C++ / Eigen</span></div>
+          <h3><a href="/work/gauss-newton/">Label-free LiDAR calibration with Gauss–Newton</a></h3>
+          <p>
+            I traced a persistent alignment error to bias in the LiDAR range measurements. I built a C++ solver that jointly estimates 6-DoF
+            extrinsics, range scale, and range bias by minimizing robust point-to-plane residuals across keyframes.
+          </p>
+          <p>
+            On unseen vehicles, the solver reduced rotation error by 68% versus the neural baseline. We deployed it in place of the LiDAR–LiDAR
+            network.
+          </p>
+          <div class="links">
+            <a class="case-link" href="/work/gauss-newton/">Read the case study <span>→</span></a
+            ><button class="diagram-link" type="button" data-figure="solver">
+              <svg><use href="#schema" /></svg>Solver diagram
+            </button>
+          </div>
+        </div>
+        <figure class="plot solver-chart" aria-label="Rotation error on unseen vehicles relative to the neural network baseline">
+          <h4>Rotation error <span>Unseen vehicles</span></h4>
+          <div class="metric-big">−68%</div>
+          <div class="barline">
+            <span>Neural network</span><b>1.00×</b>
+            <div><i style="--w: 100%"></i></div>
+          </div>
+          <div class="barline final">
+            <span>C++ solver</span><b>0.32×</b>
+            <div><i style="--w: 32%"></i></div>
+          </div>
+          <figcaption>Normalized to the neural model</figcaption>
+        </figure>
+      </article>
+      <article id="cabin">
+        <div class="story">
+          <div class="meta">04<span>In-cabin perception · Multi-task learning</span></div>
+          <h3><a href="/work/in-cabin/">Multi-task perception for front and rear seats</a></h3>
+          <p>
+            I fine-tuned RTMO-s for body keypoints and trained a dual-head ResNet-18 to predict seat occupancy and posture. I used iToF depth to
+            estimate seating position and combined VLM predictions across frames to stabilize occupant attributes.
+          </p>
+          <p>
+            On 147 held-out cases of rear-seat passengers leaning forward, I cut misses from 41 to 2 without increasing false positives on empty
+            seats.
+          </p>
+          <div class="links">
+            <a href="/work/in-cabin/">Model and evaluation <span>→</span></a
+            ><button class="diagram-link" type="button" data-figure="cabin">
+              <svg><use href="#schema" /></svg>System diagram
+            </button>
+          </div>
+        </div>
+        <figure class="plot cabin-plot" aria-label="Forward lean recall on 147 rear-seat cases">
+          <h4>Forward-lean recall <span>Rear seats</span></h4>
+          <div class="cabin-metrics">
+            <output id="rate" aria-live="polite">98.6%</output>
+            <div class="seg" role="group" aria-label="Rear-seat detection results">
+              <button aria-pressed="false" data-missed="41">Before</button><button aria-pressed="true" data-missed="2">After</button>
+            </div>
+          </div>
+          <div class="seat-dots" aria-hidden="true">{% for cell in (1..145) %}<i></i>{% endfor %}<i class="miss"></i><i class="miss"></i></div>
+          <figcaption><span id="found">145 detected</span><span id="missed">2 missed</span><span>147 total</span></figcaption>
+          <div class="front-figs">
+            Front seats &nbsp;·&nbsp; Occupancy F1 <b>99.3%</b> &nbsp;·&nbsp; Posture macro F1 <b>95.8%</b
+            ><small>Posture evaluated on occupied seats only.</small>
+          </div>
+        </figure>
+      </article>
+      <article id="training">
+        <div class="story">
+          <div class="meta">05<span>ML infrastructure · Distributed training</span></div>
+          <h3>Scaling camera–LiDAR training from 60 hours to under five</h3>
+          <p>
+            I built a two-region Airflow and Kubernetes pipeline that read 17+ TB of driving logs from S3 in one pass and produced about 600 GB of
+            training data for two calibration models.
+          </p>
+          <p>
+            Precomputing point-cloud geometry and streaming TAR shards cut camera–LiDAR training from about 60 hours to 20 on one GPU. I then scaled
+            training across GPUs with PyTorch DDP and NCCL to bring each run under five hours.
+          </p>
+          <div class="links">
+            <button data-open="pipeline">Training details <b>+</b></button
+            ><button class="diagram-link" type="button" data-figure="training">
+              <svg><use href="#schema" /></svg>Data pipeline
+            </button>
+          </div>
+        </div>
+        <figure class="plot" aria-label="Camera–LiDAR training time per run at each stage">
+          <h4>Time per run <span>Camera–LiDAR</span></h4>
+          <div class="speedup"><span>~60 h</span> → <b>&lt;5 h</b></div>
+          <div class="barline">
+            <span>Original pipeline</span><b>~60 h</b>
+            <div><i style="--w: 100%"></i></div>
+          </div>
+          <div class="barline mid">
+            <span>Precompute + streaming</span><b>~20 h</b>
+            <div><i style="--w: 33.33%"></i></div>
+          </div>
+          <div class="barline final">
+            <span>Distributed training</span><b>&lt;5 h</b>
+            <div><i style="--w: 8.33%"></i></div>
+          </div>
+        </figure>
+      </article>
+    </div>
+  </section>
+  <section class="frame work" id="robotics" aria-labelledby="research-title">
+    <div class="line">
+      <h2 id="research-title">Research &amp; robotics</h2>
+      <a class="more-work wide" target="_blank" rel="noopener" href="https://haixizhang.github.io/projects/"
+        >Project archive <svg><use href="#ne" /></svg
+      ></a>
+    </div>
+    <div class="case-list research-list">
+      <article id="lrh">
+        <div class="story">
+          <div class="meta">Rochester<span>Computer vision · Co-first author</span></div>
+          <h3>LRHPerception · Four vision tasks at 29 FPS</h3>
+          <p>
+            I co-developed tracking and trajectory forecasting for a single-camera driving system. Our C-BYTE tracker compensates for camera motion
+            with optical flow and RANSAC before matching detections. On MOT17, it achieved <strong>81.2% IDF1</strong>, up from ByteTrack’s 79.3%.
+          </p>
+          <p>
+            With a shared Swin Transformer backbone for road segmentation and depth estimation, the full pipeline ran at
+            <strong>29 FPS on one RTX 3090</strong>.
+          </p>
+          <div class="links">
+            <button data-open="tracking">Tracking and forecasting <b>+</b></button
+            ><a
+              target="_blank"
+              rel="noopener"
+              href="https://haixizhang.github.io/assets/pdf/RAL__No_Map_Needed__Monocular_Real_time_Perception_Package_for_Autonomous_Driving.pdf"
+              >Paper <svg><use href="#ne" /></svg></a
+            ><a target="_blank" rel="noopener" href="https://github.com/EnisZuo/LRHPerception"
+              >Code <svg><use href="#ne" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="project-media">
+          <img
+            src="/assets/img/mono.png"
+            alt="Monocular driving scene with object tracks, projected trajectories, and depth estimates"
+            width="506"
+            height="236"
+            loading="lazy"
+          />
+          <figcaption>Observed tracks in blue · Forecasts in red</figcaption>
+        </figure>
+      </article>
+      <article id="handler">
+        <div class="story">
+          <div class="meta">Rochester<span>Robotic manipulation · NVIDIA Jetson</span></div>
+          <h3>Robotic Tool Handler · From voice command to grasp</h3>
+          <p>
+            I built a two-stage grasp planner in ROS. A spoken tool name selects a YOLOv5 detection. I back-project RGB-D pixels into 3D and use
+            RANSAC to separate the tool from the tabletop. A second observation refines the grasp position and orientation.
+          </p>
+          <p>
+            I used PyKDL inverse kinematics to turn the grasp pose into seven joint targets. Contact feedback from an Arduino interrupts the approach
+            and triggers the gripper.
+          </p>
+          <div class="links">
+            <button data-open="grasp">Grasp planning <b>+</b></button
+            ><button class="diagram-link" data-figure="arm">
+              <svg><use href="#schema" /></svg>Architecture</button
+            ><a target="_blank" rel="noopener" href="https://github.com/haixizhang/Robotic-Tool-Handler"
+              >Code <svg><use href="#ne" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="arm-block">
+          <figure class="model">
+            <div class="stage">
+              <canvas
+                id="arm"
+                width="900"
+                height="620"
+                aria-label="Interactive 3D illustration of a robot arm and a cube. Drag or use arrow keys to rotate."
+                tabindex="0"
+              ></canvas>
+            </div>
+            <figcaption>
+              <span class="legend"
+                ><svg><use href="#rotate" /></svg>Drag to rotate</span
+              ><button id="pick" type="button"><span class="play"></span><span id="run">Run simulation</span></button>
+            </figcaption>
+          </figure>
+          <p class="disclosure">Illustrative pick-and-place simulation</p>
+        </div>
+      </article>
+      <article id="turtle">
+        <div class="story">
+          <div class="meta">Rochester<span>Mobile robotics · C++ / ROS</span></div>
+          <h3>TurtleBot2 · Ten waypoints through a real hallway</h3>
+          <p>
+            I built a C++ and ROS navigation stack and tested it in simulation on a waypoint course with obstacles. In the final hardware test, my
+            TurtleBot2 reached <strong>all 10 waypoints</strong> along a hallway in a campus building.
+          </p>
+          <p>
+            My extended Kalman filter fused wheel odometry with AprilTag observations. I integrated laser scans into an occupancy grid and scored
+            two-second trajectories for collision risk and progress toward each waypoint.
+          </p>
+          <div class="links">
+            <button data-open="navigate">Navigation stack <b>+</b></button
+            ><button class="diagram-link" data-figure="mapping">
+              <svg><use href="#schema" /></svg>Mapping demo</button
+            ><a target="_blank" rel="noopener" href="https://github.com/haixizhang/Robot-Mapping-Estimation-Interaction"
+              >Code <svg><use href="#ne" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="project-media planner">
+          <svg
+            id="rollout"
+            viewBox="0 0 360 180"
+            role="img"
+            aria-label="Illustration of a local planner scoring two-second trajectories around a movable obstacle"
+          ></svg>
+          <figcaption>
+            <span>2 s rollout · Illustration</span><button id="replan" type="button" aria-controls="rollout">Move obstacle</button>
+          </figcaption>
+        </figure>
+      </article>
+      <article id="fast">
+        <div class="story">
+          <div class="meta">Cornell<span>Embedded control · State estimation</span></div>
+          <h3><a href="/work/fast-robot/">Fast Robot · From mapping to waypoint navigation</a></h3>
+          <p>
+            Across 12 labs at Cornell, I built an autonomous robot from a bare RC chassis. I mapped the course with time-of-flight scans, tested
+            grid-based Bayes localization in simulation and on hardware, and programmed an eight-leg route for the final run.
+          </p>
+          <p>
+            I used IMU feedback to steer and a separate distance PID to stop relative to walls. The robot reached the first four waypoints in about 20
+            seconds. I then tested the same controller on a second chassis to isolate a turning problem.
+          </p>
+          <div class="links">
+            <a class="case-link" href="/work/fast-robot/">Explore the route and videos <span>→</span></a
+            ><a target="_blank" rel="noopener" href="https://haixizhang.github.io/FastRobot/"
+              >All 12 labs <svg><use href="#ne" /></svg></a
+            ><a target="_blank" rel="noopener" href="https://github.com/haixizhang/FastRobot/tree/main/code"
+              >Code <svg><use href="#ne" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="project-media robot-photo">
+          <a class="robot-show" href="/work/fast-robot/#runs" aria-label="See the three Lab 12 test runs"
+            ><img src="/assets/img/fast-robot.jpg" alt="RC car and marked waypoints on the Cornell Fast Robots course" loading="lazy" /><span
+              >▶ &nbsp; Watch test runs</span
+            ></a
+          >
+          <figcaption>Lab 12 · Waypoint execution on hardware</figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
+</main>
+<dialog id="pipeline" aria-labelledby="pipe-h">
+  <form method="dialog">
+    <button aria-label="Close">
+      <svg><use href="#close" /></svg>
+    </button>
+  </form>
+  <div class="meta">Tensor Auto<span>ML infrastructure</span></div>
+  <h2 id="pipe-h">Where the training time went</h2>
+  <ol>
+    <li>
+      <strong>One S3 pass for two models</strong>
+      <p>
+        I tracked sensor clock drift throughout each log and used vehicle poses to select useful views. Airflow scheduled the work on Kubernetes
+        across two regions. A failed log could retry without repeating the entire extraction job.
+      </p>
+    </li>
+    <li>
+      <strong>~60 h → ~20 h on one accelerator</strong>
+      <p>
+        The CPU was repeating point-cloud operations during training. I precomputed reusable geometry and packed samples into TAR shards so workers
+        could read sequentially and overlap data loading with GPU work.
+      </p>
+    </li>
+    <li>
+      <strong>~20 h → under 5 h with DDP</strong>
+      <p>
+        I assigned shards deterministically across ranks and workers, aggregated validation metrics without double-counting samples, and added
+        full-state checkpoint recovery for interrupted runs.
+      </p>
+    </li>
+  </ol>
+</dialog>
+<dialog id="grasp" aria-labelledby="grasp-h">
+  <form method="dialog">
+    <button aria-label="Close">
+      <svg><use href="#close" /></svg>
+    </button>
+  </form>
+  <div class="meta">ROCHESTER<span>Senior design</span></div>
+  <h2 id="grasp-h">Robotic Tool Handler</h2>
+  <p>My teammates worked on the mechanism, 3D printing and assembly. I wrote the core motion and sensor feedback software for our robot.</p>
+  <ol>
+    <li>
+      <a
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/haixizhang/Robotic-Tool-Handler/blob/main/ros_ws/src/table_detection/src/table_detection_node.py#L104-L207"
+        >Find the object <svg><use href="#ne" /></svg
+      ></a>
+      <p>
+        I back-projected depth pixels inside the detection box, used RANSAC to estimate the tabletop depth and filtered out the table before computing
+        the object center.
+      </p>
+    </li>
+    <li>
+      <a
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/haixizhang/Robotic-Tool-Handler/blob/main/Actuation/src/planner/scripts/full_grasp_plan.py#L116-L158"
+        >Refine the grasp <svg><use href="#ne" /></svg
+      ></a>
+      <p>
+        After the first approach, I projected the segmented point cloud onto a plane and fit an oriented bounding box. I used the object’s height
+        range to recover the 3D box and derive candidate gripper poses.
+      </p>
+    </li>
+    <li>
+      <a
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/haixizhang/Robotic-Tool-Handler/blob/main/Actuation/src/planner/scripts/arm_controller.py#L63-L158"
+        >Plan the motion <svg><use href="#ne" /></svg
+      ></a>
+      <p>
+        I initialized PyKDL’s Levenberg–Marquardt inverse kinematics solver with the seven current joint angles, then interpolated in joint space
+        toward the target.
+      </p>
+    </li>
+    <li>
+      <a
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/haixizhang/Robotic-Tool-Handler/blob/main/Actuation/src/planner/scripts/full_grasp_plan.py#L160-L186"
+        >React to contact <svg><use href="#ne" /></svg
+      ></a>
+      <p>When an Arduino sensor reading crossed a threshold, the ROS callback requested a motion interrupt and triggered the gripper routine.</p>
+    </li>
+  </ol>
+  <a target="_blank" rel="noopener" href="https://github.com/haixizhang/Robotic-Tool-Handler"
+    >View repository <svg><use href="#ne" /></svg
+  ></a>
+</dialog>
+<dialog id="navigate" aria-labelledby="nav-h">
+  <form method="dialog">
+    <button aria-label="Close">
+      <svg><use href="#close" /></svg>
+    </button>
+  </form>
+  <div class="meta">ROCHESTER<span>C++ &amp; ROS</span></div>
+  <h2 id="nav-h">TurtleBot2 navigation</h2>
+  <p>
+    In simulation, the robot had to reach each waypoint while navigating around obstacles. I split the stack into ROS nodes to test localization,
+    mapping, and planning separately before the 10-waypoint hallway run.
+  </p>
+  <ol>
+    <li>
+      <a
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/haixizhang/Robot-Mapping-Estimation-Interaction/blob/main/src/localization/src/localization/ekf_localization.cpp#L72-L185"
+        >Correct drift <svg><use href="#ne" /></svg
+      ></a>
+      <p>Wheel odometry predicted the next pose. An extended Kalman filter corrected it using the range and bearing to known AprilTags.</p>
+    </li>
+    <li>
+      <a
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/haixizhang/Robot-Mapping-Estimation-Interaction/blob/main/src/mapper/src/mapper/ocmap.cpp#L125-L182"
+        >Build the map <svg><use href="#ne" /></svg
+      ></a>
+      <p>I combined scans with the pose estimate to mark cells along each ray as free and accumulate evidence of obstacles at the endpoints.</p>
+    </li>
+    <li>
+      <a
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/haixizhang/Robot-Mapping-Estimation-Interaction/blob/main/src/navigation/src/navigation/navigator.cpp#L195-L266"
+        >Choose a velocity <svg><use href="#ne" /></svg
+      ></a>
+      <p>
+        For each pair of forward and angular speeds, I projected two seconds of motion. I penalized collisions and scored the endpoint against the
+        current goal.
+      </p>
+    </li>
+  </ol>
+  <a target="_blank" rel="noopener" href="https://github.com/haixizhang/Robot-Mapping-Estimation-Interaction"
+    >View repository <svg><use href="#ne" /></svg
+  ></a>
+</dialog>
+<dialog id="tracking" aria-labelledby="tracking-title">
+  <form method="dialog">
+    <button aria-label="Close">
+      <svg><use href="#close" /></svg>
+    </button>
+  </form>
+  <div class="meta">LRHPerception<span>Monocular vision</span></div>
+  <h2 id="tracking-title">Tracking from a moving camera</h2>
+  <p>
+    A stationary object can move across the image when the camera turns. Without compensation, a tracker can assign the object a new identity and
+    break the trajectory used for forecasting.
+  </p>
+  <ol>
+    <li>
+      <strong>Estimate camera motion</strong>
+      <p>We tracked keypoints with Lucas–Kanade optical flow and used RANSAC to fit an affine transform between frames.</p>
+    </li>
+    <li>
+      <strong>Correct the predicted tracks</strong>
+      <p>
+        We applied that transform to the Kalman-predicted boxes and velocities before associating detections. On MOT17, C-BYTE improved IDF1 from
+        79.3% to 81.2%. Tracking took 31.0 ms per frame versus 27.1 ms for the ByteTrack baseline.
+      </p>
+    </li>
+    <li>
+      <strong>Forecast future motion</strong>
+      <p>
+        A GRU encoded the track history. A conditional variational autoencoder modeled possible destinations, and a stepwise goal estimator guided the
+        predicted path.
+      </p>
+    </li>
+  </ol>
+  <a
+    target="_blank"
+    rel="noopener"
+    href="https://haixizhang.github.io/assets/pdf/RAL__No_Map_Needed__Monocular_Real_time_Perception_Package_for_Autonomous_Driving.pdf"
+    >Read the paper <svg><use href="#ne" /></svg
+  ></a>
+</dialog>
+<dialog id="technical-figure" aria-labelledby="diagram-title">
+  <form method="dialog">
+    <button aria-label="Close diagram">
+      <svg><use href="#close" /></svg>
+    </button>
+  </form>
+  <div class="meta">Tensor Auto<span id="diagram-category"></span></div>
+  <h2 id="diagram-title"></h2>
+  <div class="diagram-surface" tabindex="0" aria-label="Scrollable architecture diagram"><img id="diagram-image" alt="" /></div>
+  <div class="figure-actions">
+    <button type="button" id="zoom" aria-pressed="false">Enlarge diagram</button
+    ><a id="diagram-case" href="/work/gauss-newton/">Read the case study →</a>
+  </div>
+</dialog>

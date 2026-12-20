@@ -1,0 +1,167 @@
+---
+layout: portfolio
+title: Gauss–Newton solver
+permalink: /work/gauss-newton/
+headline: "LiDAR range errors and a C++ Gauss–Newton solver"
+description: "How I separated measurement error from pose error with a C++ multi-frame solver for LiDAR calibration."
+nav: false
+scripts: [experiment]
+---
+
+<main class="frame article" id="main">
+  <a class="back" href="/#solver"><span>←</span> Industry work</a>
+  <article>
+    <div class="meta">Tensor Auto<span>Geometric optimization · C++</span></div>
+    <h1>
+      When LiDAR range errors<br />
+      look like pose errors<span>.</span>
+    </h1>
+    <p class="lead">
+      I traced a persistent alignment problem to how a LiDAR measured distance. My C++ Gauss–Newton solver cut rotation error by
+      <strong>68% on unseen vehicles</strong> compared with the onboard neural network.
+    </p>
+    <section id="architecture" class="architecture">
+      <div class="arch-head">
+        <h2>How the two scans line up</h2>
+        <a href="/assets/portfolio/lidar-solver.svg" download
+          >Download SVG <svg><use href="#down" /></svg
+        ></a>
+      </div>
+      <figure>
+        <picture>
+          <source media="(max-width:820px)" srcset="/assets/portfolio/lidar-solver-mobile.svg" />
+          <img
+            src="/assets/portfolio/lidar-solver.svg"
+            alt="Fit reference planes, correct each beam and apply the pose. Match points to planes and iteratively refine the eight shared parameters with Gauss–Newton. Validate and apply the rotation correction."
+          />
+        </picture>
+        <figcaption>
+          The roof LiDAR supplies a reference surface. For each return from the second LiDAR, I correct the range along the beam before applying the
+          pose. The gap to the surface drives one shared update across frames. I estimate six pose parameters, a range scale error and a bias, then
+          write back only the validated rotation.
+        </figcaption>
+      </figure>
+      <details class="math">
+        <summary>Follow one return through the solver</summary>
+        <div class="math-body">
+          <div>
+            <h3>Correct the range</h3>
+            <code>q = R[(r − (sr + b))u] + t</code>
+            <p>
+              For measured range <em>r</em> and unit direction <em>u</em>, I subtract the estimated error <em>sr + b</em>, where <em>s</em> is a
+              fractional scale error and <em>b</em> is a constant bias. At 40 m, a 0.3% scale error and a 1 cm bias put the return 13 cm too far out.
+              I pull it back along its own beam, then transform it into the roof LiDAR frame.
+            </p>
+          </div>
+          <div>
+            <h3>Measure the gap</h3>
+            <code>e = nᵀ(q − c)</code>
+            <p>
+              I project <em>q</em> into the reference grid and search nearby cells for a valid plane. Local PCA gives its center <em>c</em> and normal
+              <em>n</em>. The residual is the signed distance along that normal. I tighten the matching threshold as the scans align.
+            </p>
+          </div>
+          <div>
+            <h3>Update the model</h3>
+            <code>6 pose + 2 range = 8</code>
+            <p>
+              I compute analytic Jacobians, downweight outliers with Cauchy weights and normalize each frame’s contribution. A Cholesky solve gives
+              one shared update to rotation, translation, scale error and bias. I refresh the matches after each step.
+            </p>
+          </div>
+        </div>
+      </details>
+    </section>
+    <div class="article-grid">
+      <div>
+        <h2>Why did the far wall still look wrong?</h2>
+        <p>
+          On some vehicles, averaging more frames made the pose estimate steadier, yet the scans still disagreed. I looked at how the residuals
+          changed with range after rigid alignment. As a control, I split scans from the same reference LiDAR and compared the two subsets.
+        </p>
+        <p>
+          A small translation can hide a range error when neighboring beams hit a wall at similar distances. But a scale error grows with distance.
+          The translation that aligns a wall 10 meters away can leave a second wall 40 meters away visibly offset.
+        </p>
+      </div>
+      <div class="experiment">
+        <div class="exp-head">
+          <h3>One beam, two walls</h3>
+          <button id="defaults" type="button">Reset</button>
+        </div>
+        <p>The bars show the estimated range error. A positive error means the return needs to move toward the sensor.</p>
+        <div class="bars">
+          <div>
+            <div class="bar-title">Near · 10 m <output for="scale bias" id="near">+4 cm</output></div>
+            <div class="track"><b></b></div>
+          </div>
+          <div>
+            <div class="bar-title">Far · 40 m <output for="scale bias" id="far">+13 cm</output></div>
+            <div class="track"><b></b></div>
+          </div>
+          <div class="ticks"><span>−30 cm</span><span>0</span><span>+30 cm</span></div>
+        </div>
+        <div class="control">
+          <label for="scale">Scale error</label><output id="scaleVal" for="scale">+0.30%</output
+          ><input id="scale" type="range" min="-60" max="60" step="1" value="30" />
+        </div>
+        <div class="control">
+          <label for="bias">Range bias</label><output id="biasVal" for="bias">+1 cm</output
+          ><input id="bias" type="range" min="-6" max="6" step="1" value="1" />
+        </div>
+        <div class="delta" aria-live="polite">
+          After matching the near wall with translation alone, the far wall is still <strong id="delta">9 cm off.</strong>
+        </div>
+        <p class="note">Two separate measurements along the same ray. Illustrative values.</p>
+      </div>
+    </div>
+    <div class="long">
+      <section>
+        <div class="role">01</div>
+        <div>
+          <h2>Choose frames that add information</h2>
+          <p>
+            Ten nearly identical views of one wall can repeat the same ambiguity ten times. I selected keyframes across different positions, headings,
+            ranges and viewing angles. That gave the solver more ways to distinguish a change in pose from a change in range.
+          </p>
+          <p>
+            The initial extrinsics were already close. I used priors, small fixed damping, and a fixed iteration budget. I tested the numerical solver
+            separately on synthetic scenes with known parameters before integrating it into the vehicle software.
+          </p>
+        </div>
+      </section>
+      <section>
+        <div class="role">02</div>
+        <div>
+          <h2>Keep collecting scans during optimization</h2>
+          <p>
+            Holding the collection lock throughout a multi-frame solve would block new scans. Copying the point clouds into a separate buffer would
+            add memory traffic. I split collection and optimization into separate tasks and made completed frames immutable.
+          </p>
+          <p>
+            The solver took a snapshot of shared pointers under the lock, then released it before building correspondences and running the Eigen
+            solve. The pointers kept the frames alive while the collection thread continued accepting data.
+          </p>
+        </div>
+      </section>
+      <section>
+        <div class="role">03</div>
+        <div>
+          <h2>Estimate eight parameters, write back rotation</h2>
+          <p>
+            I checked for consistent estimates on disjoint sets of frames and applied sanity checks before accepting an update. Allowing translation,
+            scale, and bias to vary helped keep ranging errors out of the rotation estimate. Only the rotation correction was written back to the
+            vehicle.
+          </p>
+          <p>
+            The solver replaced the onboard <strong>LiDAR–LiDAR</strong> network. The camera–LiDAR system continued using its neural model. The 68%
+            reduction compares the solver with the LiDAR–LiDAR network on unseen vehicles, a separate evaluation from the network’s fleet benchmark.
+          </p>
+        </div>
+      </section>
+    </div>
+    <div class="article-end">
+      <a href="/#solver">← Back to industry work</a><a href="/work/lidar-lidar/">LiDAR–LiDAR network <span>→</span></a>
+    </div>
+  </article>
+</main>

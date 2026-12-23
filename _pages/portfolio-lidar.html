@@ -14,7 +14,8 @@ nav: false
     <h1>LiDAR–LiDAR calibration<span>.</span></h1>
     <p class="lead">
       I built and deployed a network that aligns a roof LiDAR with blind-spot LiDARs. It reduced mean rotation error by
-      <strong>87% in fleet evaluation</strong>.
+      <strong>87% in fleet evaluation</strong>. On an NVIDIA RTX 3090, GPU compute time averaged <strong>5.55 ms</strong> per inference at FP16
+      precision.
     </p>
     <figure class="model-fig">
       <img src="/assets/img/projects/lilinet_architecture.svg" alt="Shared spherical encoders, circular correlation, and residual pose prediction" />

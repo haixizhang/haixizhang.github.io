@@ -14,7 +14,8 @@ nav: false
     <h1>Camera–LiDAR calibration<span>.</span></h1>
     <p class="lead">
       I trained and deployed a model that aligns 3D measurements with an image. On a vehicle held out of training, it reduced rotation error by
-      <strong>95%</strong> and reprojection error by <strong>89%</strong>.
+      <strong>95%</strong> and reprojection error by <strong>89%</strong>. On an NVIDIA RTX 3090, GPU compute time averaged
+      <strong>9.56 ms</strong> per inference at FP32 precision.
     </p>
     <figure class="model-fig">
       <img src="/assets/img/projects/lccnet_architecture.svg" alt="Camera and depth encoders, cross-attention, pose prediction and correction" />

@@ -1,5 +1,5 @@
 \documentclass[letterpaper,10pt]{article}
-\usepackage[margin=0.5in]{geometry}
+\usepackage[hmargin=0.5in,vmargin=0.40in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{charter}
 \usepackage{xcolor}
@@ -25,9 +25,18 @@
 \setlength{\tabcolsep}{0pt}
 
 \titleformat{\section}{\normalsize\bfseries\color{cvblue}}{}{0em}{}[\color{cvblue}\titlerule]
-\titlespacing*{\section}{0pt}{7pt}{4pt}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
 
-\newcommand{\resumeItem}[1]{\item {\small #1}}
+\newcommand{\resumeItem}[1]{\item {\small #1\par}}
+\newcommand{\projectLink}[2]{%
+  \href{#1}{\textcolor{cvblue}{\rlap{\smash{\underline{\phantom{#2}}}}#2}}%
+}
+\newcommand{\projectHeading}[2]{%
+  \par\noindent{\small\textbf{#1}\hspace{0.65em}{\color{gray}\textbar}\hspace{0.65em}#2\par}\nobreak
+}
+\newcommand{\projectBullets}{%
+  \begin{itemize}[leftmargin=0.13in,label={\color{cvblue}\textbullet},itemsep=1.2pt,topsep=1.0pt,parsep=0pt,partopsep=0pt]
+}
 \newcommand{\resumeSubheading}[4]{
   \item
   \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
@@ -47,7 +56,7 @@
 
 \begin{document}
 
-\begin{center}
+{\centering
   {\LARGE\bfseries Haixi Zhang}\\[3pt]
   {\small Machine Learning Engineer \,\textbar\, Computer Vision \,\textbar\, Calibration \& Optimization}\\[4pt]
   {\footnotesize
@@ -57,8 +66,8 @@
   \href{https://www.linkedin.com/in/haixi-zhang-b83104251/}{\textcolor{cvblue}{LinkedIn}} \,\textbar\,
   \href{https://haixizhang.github.io/}{\textcolor{cvblue}{Portfolio}} \,\textbar\,
   \href{https://github.com/haixizhang}{\textcolor{cvblue}{GitHub}}}
-\end{center}
-\vspace{-5pt}
+\par}
+\vspace{1pt}
 
 \section{EDUCATION}
 {\small
@@ -73,15 +82,29 @@
   \resumeSubheading
     {Machine Learning Engineer, Tensor Auto \textnormal{\small\,\textbar\, Technical Owner: 3 ML/CV Systems}}{San Jose, CA}
     {Multisensor calibration, 3D geometry, nonlinear optimization, Python/C++, PyTorch, ONNX/TensorRT}{Sep. 2025 -- Present}
-    \resumeItemListStart
+    \par\vspace{0.5pt}
+    \projectHeading{Camera--LiDAR calibration}{\projectLink{https://haixizhang.github.io/work/camera-lidar/?utm_source=resume\&utm_medium=pdf\&utm_campaign=base_grouped\&utm_content=camera_lidar}{Model architecture}}
+    \projectBullets
       \resumeItem{Independently built a \textbf{6-DoF camera--LiDAR residual calibration network} with camera-conditioned FiLM, cross-modal attention, and $SO(3)$ and 3D point-consistency losses. On an unseen vehicle, reduced rotation error by \textbf{95\% (2.95$^\circ$ $\rightarrow$ 0.14$^\circ$)} and reprojection error by \textbf{89\% (22.4 $\rightarrow$ 2.4 px)}. Demonstrated robustness to rotational perturbations of up to \textbf{$\pm$10$^\circ$ per axis} in separate stress tests.}
+    \resumeItemListEnd
+    \vspace{4pt}
+    \projectHeading{LiDAR--LiDAR calibration}{\projectLink{https://haixizhang.github.io/work/lidar-lidar/?utm_source=resume\&utm_medium=pdf\&utm_campaign=base_grouped\&utm_content=lidar_lidar}{Neural model}\enspace{\color{gray}\textperiodcentered}\enspace \projectLink{https://haixizhang.github.io/work/gauss-newton/?utm_source=resume\&utm_medium=pdf\&utm_campaign=base_grouped\&utm_content=solver}{Interactive solver}}
+    \projectBullets
       \resumeItem{Built a \textbf{LiDAR--LiDAR calibration network from scratch} with GroupNorm spherical encoders, circular azimuth correlation, and sensor-conditioned heads; cut mean rotation error by \textbf{\mbox{92\% (5.00$^\circ$ $\rightarrow$ 0.40$^\circ$)}} in testing and \textbf{\mbox{87\% (1.45$^\circ$ $\rightarrow$ 0.19$^\circ$)}} in fleet evaluation.}
       \resumeItem{Traced cross-vehicle calibration bias to \textbf{LiDAR ranging errors} and developed a \textbf{label-free, on-vehicle Gauss--Newton solver in C++} to jointly estimate extrinsics and LiDAR range scale and bias using robust multi-frame point-to-plane residuals and observability-aware keyframe selection. Reduced rotation error by \textbf{68\% relative to the neural network baseline} on unseen vehicles.}
-      \resumeItem{Deployed both calibration networks on vehicles using \textbf{ONNX, TensorRT, and C++}, with multi-frame aggregation and \mbox{MAD-based outlier rejection.} Achieved mean GPU compute times of \textbf{\mbox{9.56 ms (camera--LiDAR, FP32)}} \mbox{and \textbf{5.55 ms (LiDAR--LiDAR, FP16)} on an NVIDIA RTX 3090.}}
+    \resumeItemListEnd
+    \vspace{4pt}
+    \projectHeading{In-cabin perception}{\projectLink{https://haixizhang.github.io/work/in-cabin/?utm_source=resume\&utm_medium=pdf\&utm_campaign=base_grouped\&utm_content=in_cabin}{Model evaluation}}
+    \projectBullets
+      \resumeItem{Designed and delivered \textbf{front- and rear-seat occupant monitoring}, integrating person detection, \textbf{ResNet-18 occupancy/posture classification} trained with masked multi-task losses, iToF seating-position reasoning, and \textbf{VLM temporal fusion} with occupant-change resets and confidence-aware vehicle messaging; system benchmarks reached \textbf{99.3\% occupancy F1} and \textbf{95.8\% posture Macro-F1} in real-vehicle testing.}
+      \resumeItem{Fine-tuned \textbf{RTMO-s for front- and rear-seat person detection and keypoints} using targeted cabin annotations and COCO data; increased end-to-end recall for held-out forward-leaning rear-seat occupants from \textbf{72.1\% to 98.6\%}, with no increase in empty-seat false positives.}
+    \resumeItemListEnd
+    \vspace{4pt}
+    \projectHeading{Training and deployment}{\projectLink{https://haixizhang.github.io/?utm_source=resume\&utm_medium=pdf\&utm_campaign=base_grouped\&utm_content=training\#training}{Data pipeline}}
+    \projectBullets
       \resumeItem{Built a \textbf{two-region Airflow/Kubernetes pipeline} for offline calibration inference and training data generation. Streamed \textbf{17+ TB of driving logs} from Amazon S3 in a single pass to produce approximately \textbf{600 GB of calibration data}, with sensor-clock drift tracking, pose-aware view selection, frozen rig labels, and per-log retries.}
       \resumeItem{Accelerated camera--LiDAR training from \textbf{$\sim$60 hours to $<$5 hours ($\sim$13$\times$)} through geometry precomputation, TAR-sharded streaming, and \textbf{PyTorch DDP/NCCL}; implemented deterministic sharding, duplicate-free global validation, and full-state checkpoint recovery.}
-      \resumeItem{Fine-tuned \textbf{RTMO-s for front- and rear-seat person detection and keypoints} using targeted cabin annotations and COCO data; increased end-to-end recall for held-out forward-leaning rear-seat occupants from \textbf{72.1\% to 98.6\%}, with no increase in empty-seat false positives.}
-      \resumeItem{Designed and delivered \textbf{front- and rear-seat occupant monitoring}, integrating person detection, \textbf{ResNet-18 occupancy/posture classification} trained with masked multi-task losses, iToF seating-position reasoning, and \textbf{VLM temporal fusion} with occupant-change resets and confidence-aware vehicle messaging; system benchmarks reached \textbf{99.3\% occupancy F1} and \textbf{95.8\% posture Macro-F1} in real-vehicle testing.}
+      \resumeItem{Deployed both calibration networks on vehicles using \textbf{ONNX, TensorRT, and C++}, with multi-frame aggregation and \mbox{MAD-based outlier rejection.} Achieved mean GPU compute times of \textbf{\mbox{9.56 ms (camera--LiDAR, FP32)}} \mbox{and \textbf{5.55 ms (LiDAR--LiDAR, FP16)} on an NVIDIA RTX 3090.}}
     \resumeItemListEnd
 
   \resumeSubheading
@@ -105,14 +128,14 @@
 \section{SELECTED ENGINEERING PROJECTS}
 \resumeSubHeadingListStart
   \resumeSubheading
-    {Robotic Tool Handler}{University of Rochester}
-    {Lead Developer \,\textbar\, C++, ROS, NVIDIA Jetson \,\textbar\, \href{https://github.com/haixizhang/Robotic-Tool-Handler}{\textcolor{cvblue}{GitHub}}}{Jan. 2024 -- Jun. 2024}
+    {Robotic Tool Handler\textnormal{\small\hspace{0.65em}{\color{gray}\textbar}\hspace{0.65em}\projectLink{https://haixizhang.github.io/?utm_source=resume\&utm_medium=pdf\&utm_campaign=base_grouped\&utm_content=handler\#handler}{Simulation}}}{University of Rochester}
+    {Lead Developer \,\textbar\, C++, ROS, NVIDIA Jetson}{Jan. 2024 -- Jun. 2024}
     \resumeItemListStart
       \resumeItem{Led perception and integration for a seven-member robotics team; deployed camera--LiDAR perception on NVIDIA Jetson with \textbf{\mbox{sub-20 ms inference}}, containerized ROS services, and GitLab CI with software-/hardware-in-the-loop validation.}
     \resumeItemListEnd
   \resumeSubheading
-    {Robot Mapping, Estimation \& Navigation}{University of Rochester}
-    {Solo Developer \,\textbar\, ROS, C++, LiDAR, TurtleBot2 \,\textbar\, \href{https://github.com/haixizhang/Robot-Mapping-Estimation-Interaction}{\textcolor{cvblue}{GitHub}}}{Jan. 2024 -- May 2024}
+    {Robot Mapping, Estimation \& Navigation\textnormal{\small\hspace{0.65em}{\color{gray}\textbar}\hspace{0.65em}\projectLink{https://haixizhang.github.io/?utm_source=resume\&utm_medium=pdf\&utm_campaign=base_grouped\&utm_content=turtle\#turtle}{Navigation demo}}}{University of Rochester}
+    {Solo Developer \,\textbar\, ROS, C++, LiDAR, TurtleBot2}{Jan. 2024 -- May 2024}
     \resumeItemListStart
       \resumeItem{Built a C++/ROS navigation stack integrating RGB-D, LiDAR, and wheel odometry for \textbf{EKF state estimation}, occupancy mapping, and A* planning; reduced localization error \textbf{10\%} and planning time \textbf{15\%}.}
     \resumeItemListEnd
